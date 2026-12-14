@@ -8,7 +8,6 @@ import {useSelector} from 'react-redux';
 import {
     ChartLineIcon,
     ServerVariantIcon,
-    ArrowUpBoldCircleOutlineIcon,
     TuneIcon,
     LockOutlineIcon,
     AccountMultipleOutlineIcon,
@@ -16,7 +15,7 @@ import {
 import type {AdminConfig} from '@mattermost/types/config';
 import type {GlobalState} from '@mattermost/types/store';
 
-import {getLicense, getServerVersion} from 'mattermost-redux/selectors/entities/general';
+import {getLicense} from 'mattermost-redux/selectors/entities/general';
 
 import {ItemStatus} from './dashboard.type';
 import type {DataModel, Options} from './dashboard.type';
@@ -25,7 +24,6 @@ import {runConfigChecks} from './dashboard_checks/config';
 import {runDataPrivacyChecks} from './dashboard_checks/data_privacy';
 import {runEaseOfUseChecks} from './dashboard_checks/easy_management';
 import {runPerformanceChecks} from './dashboard_checks/performance';
-import {runUpdateChecks} from './dashboard_checks/updates';
 
 import {daysToLicenseExpire, getIsStarterLicense, isEnterpriseLicense} from '../../../utils/license_utils';
 
@@ -36,34 +34,6 @@ export const impactModifiers: Record<ItemStatus, number> = {
     [ItemStatus.WARNING]: 0.25,
     [ItemStatus.ERROR]: 0,
 };
-
-const getUpdatesData = async (
-    config: Partial<AdminConfig>,
-    formatMessage: ReturnType<typeof useIntl>['formatMessage'],
-    options: Options,
-) => ({
-    title: formatMessage({
-        id: 'admin.reporting.workspace_optimization.updates.title',
-        defaultMessage: 'Server updates',
-    }),
-    description: formatMessage({
-        id: 'admin.reporting.workspace_optimization.updates.description',
-        defaultMessage: 'An update is available.',
-    }),
-    descriptionOk: formatMessage({
-        id: 'admin.reporting.workspace_optimization.updates.descriptionOk',
-        defaultMessage: 'Your workspace is completely up to date!',
-    }),
-    icon: (
-        <div className='icon'>
-            <ArrowUpBoldCircleOutlineIcon
-                size={20}
-                color={'var(--sys-center-channel-color)'}
-            />
-        </div>
-    ),
-    items: await runUpdateChecks(config, formatMessage, options),
-});
 
 const getConfigurationData = async (
     config: Partial<AdminConfig>,
@@ -225,8 +195,6 @@ const useMetricsData = (
     const {formatMessage} = useIntl();
     const license = useSelector(getLicense);
 
-    // get the currently installed server version
-    const installedVersion = useSelector((state: GlobalState) => getServerVersion(state));
     const analytics = useSelector((state: GlobalState) => state.entities.admin.analytics) as unknown as Options['analytics'];
 
     const daysUntilExpiration = daysToLicenseExpire(license) || -1;
@@ -243,14 +211,12 @@ const useMetricsData = (
         isStarterLicense,
         isCloud,
         analytics,
-        installedVersion,
-    }), [isLicensed, isEnterprise, isStarterLicense, isCloud, analytics, installedVersion]);
+    }), [isLicensed, isEnterprise, isStarterLicense, isCloud, analytics]);
 
     useEffect(() => {
         setLoading(true);
         const refreshData = async () => {
             const data = {
-                updates: await getUpdatesData(config, formatMessage, options),
                 configuration: await getConfigurationData(config, formatMessage, options),
                 access: await getAccessData(config, formatMessage, options),
                 performance: await getPerformanceData(config, formatMessage, options),
