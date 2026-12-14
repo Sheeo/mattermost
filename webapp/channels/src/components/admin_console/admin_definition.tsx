@@ -50,7 +50,6 @@ import AccessControlPolicyJobs from './access_control/jobs';
 import PolicyDetails from './access_control/policy_details';
 import * as DefinitionConstants from './admin_definition_constants';
 import {it, usesLegacyOauth, validators} from './admin_definition_helpers';
-import AuditLoggingCertificateUploadSetting from './audit_logging';
 import Audits from './audits';
 import {searchableStrings as auditSearchableStrings} from './audits/audits';
 import BleveSettings, {searchableStrings as bleveSearchableStrings} from './bleve_settings';
@@ -70,7 +69,6 @@ import ElasticSearchSettings, {searchableStrings as elasticSearchSearchableStrin
 import FeatureFlags, {messages as featureFlagsMessages} from './feature_flags';
 import GroupDetails from './group_settings/group_details';
 import GroupSettings from './group_settings/group_settings';
-import IPFiltering from './ip_filtering';
 import LDAPWizard from './ldap_wizard';
 import MessageExportSettings, {searchableStrings as messageExportSearchableStrings} from './message_export_settings';
 import OpenIdConvert from './openid_convert';
@@ -190,7 +188,6 @@ const SAML_SETTINGS_CANONICAL_ALGORITHM_C14N11 = 'Canonical1.1';
 
 const adminDefinitionMessages = defineMessages({
     data_retention_title: {id: 'admin.data_retention.title', defaultMessage: 'Data Retention Policy'},
-    ip_filtering_title: {id: 'admin.sidebar.ip_filtering', defaultMessage: 'IP Filtering'},
     cache_settings_title: {id: 'admin.cacheSettings.title', defaultMessage: 'Cache Settings'},
 
     cache_type_title: {id: 'admin.cacheSettings.cacheTypeTitle', defaultMessage: 'Cache Type'},
@@ -3250,17 +3247,6 @@ const AdminDefinition: AdminDefinitionType = {
                     ],
                 },
             },
-            ip_filtering: {
-                url: 'site_config/ip_filtering',
-                title: adminDefinitionMessages.ip_filtering_title,
-                isHidden: it.not(it.all(it.configIsTrue('FeatureFlags', 'CloudIPFiltering'), it.minLicenseTier(LicenseSkus.Enterprise))),
-                isDisabled: it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.SITE.IP_FILTERING)),
-                searchableStrings: [adminDefinitionMessages.ip_filtering_title],
-                schema: {
-                    id: 'IPFiltering',
-                    component: IPFiltering,
-                },
-            },
             secure_connection_detail: {
                 url: `site_config/secure_connections/:connection_id(create|${ID_PATH_PATTERN})`,
                 isHidden: it.not(it.all(
@@ -5424,15 +5410,6 @@ const AdminDefinition: AdminDefinitionType = {
 
                                 return JSON.parse(displayVal);
                             },
-                        },
-                        {
-                            type: 'custom',
-                            component: AuditLoggingCertificateUploadSetting,
-                            label: defineMessage({id: 'admin.audit_logging_experimental.certificate.title', defaultMessage: 'Certificate'}),
-                            key: 'ExperimentalAuditSettings.Certificate',
-                            help_text: defineMessage({id: 'admin.audit_logging_experimental.certificate.help_text', defaultMessage: 'The certificate file used for audit logging encryption.'}),
-                            isDisabled: it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.EXPERIMENTAL.FEATURES)),
-                            isHidden: it.not(it.licensedForFeature('Cloud')),
                         },
                     ],
                 },

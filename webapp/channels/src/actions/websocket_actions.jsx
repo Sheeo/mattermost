@@ -18,7 +18,6 @@ import {
     IntegrationTypes,
     PreferenceTypes,
     AppsTypes,
-    CloudTypes,
     HostedCustomerTypes,
     ChannelBookmarkTypes,
     ScheduledPostTypes,
@@ -36,7 +35,6 @@ import {
     fetchAllMyTeamsChannels,
     fetchChannelsAndMembers,
 } from 'mattermost-redux/actions/channels';
-import {getCloudSubscription} from 'mattermost-redux/actions/cloud';
 import {clearErrors, logError} from 'mattermost-redux/actions/errors';
 import {setServerVersion, getClientConfig, getCustomProfileAttributeFields} from 'mattermost-redux/actions/general';
 import {getGroup as fetchGroup} from 'mattermost-redux/actions/groups';
@@ -100,9 +98,6 @@ import {getCurrentUser, getCurrentUserId, getUser, getIsManualStatusForUserId, i
 import {isGuest} from 'mattermost-redux/utils/user_utils';
 
 import {loadChannelsForCurrentUser} from 'actions/channel_actions';
-import {
-    getTeamsUsage,
-} from 'actions/cloud';
 import {loadCustomEmojisIfNeeded} from 'actions/emoji_actions';
 import {redirectUserToDefaultTeam} from 'actions/global_actions';
 import {sendDesktopNotification} from 'actions/notification_actions';
@@ -579,12 +574,6 @@ export function handleEvent(msg) {
     case SocketEvents.USER_ACTIVATION_STATUS_CHANGED:
         dispatch(handleUserActivationStatusChange());
         break;
-    case SocketEvents.CLOUD_PAYMENT_STATUS_UPDATED:
-        dispatch(handleCloudPaymentStatusUpdated(msg));
-        break;
-    case SocketEvents.CLOUD_SUBSCRIPTION_CHANGED:
-        dispatch(handleCloudSubscriptionChanged(msg));
-        break;
     case SocketEvents.FIRST_ADMIN_VISIT_MARKETPLACE_STATUS_RECEIVED:
         handleFirstAdminVisitMarketplaceStatusReceivedEvent(msg);
         break;
@@ -884,10 +873,6 @@ async function handleTeamAddedEvent(msg) {
     const state = getState();
     await dispatch(TeamActions.getMyTeamUnreads(isCollapsedThreadsEnabled(state)));
     await dispatch(fetchChannelsAndMembers(msg.data.team_id));
-    const license = getLicense(state);
-    if (license.Cloud === 'true') {
-        dispatch(getTeamsUsage());
-    }
 }
 
 export function handleLeaveTeamEvent(msg) {
@@ -950,12 +935,7 @@ export function handleLeaveTeamEvent(msg) {
 }
 
 function handleUpdateTeamEvent(msg) {
-    const state = store.getState();
-    const license = getLicense(state);
     dispatch({type: TeamTypes.UPDATED_TEAM, data: JSON.parse(msg.data.team)});
-    if (license.Cloud === 'true') {
-        dispatch(getTeamsUsage());
-    }
 }
 
 function handleUpdateTeamSchemeEvent() {
@@ -966,10 +946,6 @@ function handleDeleteTeamEvent(msg) {
     const deletedTeam = JSON.parse(msg.data.team);
     const state = store.getState();
     const {teams} = state.entities.teams;
-    const license = getLicense(state);
-    if (license.Cloud === 'true') {
-        dispatch(getTeamsUsage());
-    }
     if (
         deletedTeam &&
         teams &&
@@ -1620,34 +1596,6 @@ export function handleUserActivationStatusChange() {
                 doDispatch(getStandardAnalytics());
             }
         }
-    };
-}
-
-function handleCloudPaymentStatusUpdated() {
-    return (doDispatch) => doDispatch(getCloudSubscription());
-}
-
-export function handleCloudSubscriptionChanged(msg) {
-    return (doDispatch, doGetState) => {
-        const state = doGetState();
-        const license = getLicense(state);
-
-        if (license.Cloud === 'true') {
-            if (msg.data.limits) {
-                doDispatch({
-                    type: CloudTypes.RECEIVED_CLOUD_LIMITS,
-                    data: msg.data.limits,
-                });
-            }
-
-            if (msg.data.subscription) {
-                doDispatch({
-                    type: CloudTypes.RECEIVED_CLOUD_SUBSCRIPTION,
-                    data: msg.data.subscription,
-                });
-            }
-        }
-        return {data: true};
     };
 }
 

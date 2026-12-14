@@ -159,28 +159,6 @@ exports[`components/signup/Signup should match snapshot for all signup options e
               onChange={[Function]}
               value=""
             />
-            <div
-              className="newsletter"
-            >
-              <span
-                className="interested"
-              >
-                Interested in receiving Mattermost security, product, promotions, and company updates updates via newsletter?
-              </span>
-              <span
-                className="link"
-              >
-                Sign up at 
-                <ForwardRef
-                  href="https://mattermost.com/security-updates/"
-                  key=".1"
-                  location="signup"
-                >
-                  https://mattermost.com/security-updates/
-                </ForwardRef>
-                .
-              </span>
-            </div>
             <SaveButton
               defaultMessage="Create account"
               disabled={true}
@@ -328,28 +306,6 @@ exports[`components/signup/Signup should match snapshot for all signup options e
               onChange={[Function]}
               value=""
             />
-            <div
-              className="newsletter"
-            >
-              <span
-                className="interested"
-              >
-                Interested in receiving Mattermost security, product, promotions, and company updates updates via newsletter?
-              </span>
-              <span
-                className="link"
-              >
-                Sign up at 
-                <ForwardRef
-                  href="https://mattermost.com/security-updates/"
-                  key=".1"
-                  location="signup"
-                >
-                  https://mattermost.com/security-updates/
-                </ForwardRef>
-                .
-              </span>
-            </div>
             <SaveButton
               defaultMessage="Create account"
               disabled={true}

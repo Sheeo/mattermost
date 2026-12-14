@@ -1319,17 +1319,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 />
               }
             />
-            <AdminSidebarSection
-              definitionKey="site.ip_filtering"
-              key="site.ip_filtering"
-              name="site_config/ip_filtering"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="IP Filtering"
-                  id="admin.sidebar.ip_filtering"
-                />
-              }
-            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="authentication"
@@ -2095,17 +2084,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Notices"
                   id="admin.sidebar.notices"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="site.ip_filtering"
-              key="site.ip_filtering"
-              name="site_config/ip_filtering"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="IP Filtering"
-                  id="admin.sidebar.ip_filtering"
                 />
               }
             />

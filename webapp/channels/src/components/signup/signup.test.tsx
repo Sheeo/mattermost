@@ -11,7 +11,6 @@ import type {ClientConfig} from '@mattermost/types/config';
 
 import {RequestStatus} from 'mattermost-redux/constants';
 
-import * as useCWSAvailabilityCheckAll from 'components/common/hooks/useCWSAvailabilityCheck';
 import SaveButton from 'components/save_button';
 import Signup from 'components/signup/signup';
 import Input from 'components/widgets/inputs/input/input';
@@ -361,45 +360,12 @@ describe('components/signup/Signup', () => {
         });
     });
 
-    it('should show newsletter check box opt-in for self-hosted non airgapped workspaces', async () => {
-        jest.spyOn(useCWSAvailabilityCheckAll, 'default').mockImplementation(() => useCWSAvailabilityCheckAll.CSWAvailabilityCheckTypes.Available);
-        mockLicense = {IsLicensed: 'true', Cloud: 'false'};
-
+    it('should not offer the Mattermost newsletter', async () => {
         const {container: signupContainer} = renderWithContext(
             <Signup/>,
         );
 
-        screen.getByTestId('signup-body-card-form-check-newsletter');
-        const checkInput = screen.getByTestId('signup-body-card-form-check-newsletter');
-        expect(checkInput).toHaveAttribute('type', 'checkbox');
-
-        expect(signupContainer).toHaveTextContent('I would like to receive Mattermost security updates via newsletter. By subscribing, I consent to receive emails from Mattermost with product updates, promotions, and company news. I have read the Privacy Policy and understand that I can unsubscribe at any time');
-    });
-
-    it('should NOT show newsletter check box opt-in for self-hosted AND airgapped workspaces', async () => {
-        jest.spyOn(useCWSAvailabilityCheckAll, 'default').mockImplementation(() => useCWSAvailabilityCheckAll.CSWAvailabilityCheckTypes.Unavailable);
-        mockLicense = {IsLicensed: 'true', Cloud: 'false'};
-
-        const {container: signupContainer} = renderWithContext(
-            <Signup/>,
-        );
-
-        expect(() => screen.getByTestId('signup-body-card-form-check-newsletter')).toThrow();
-        expect(signupContainer).toHaveTextContent('Interested in receiving Mattermost security, product, promotions, and company updates updates via newsletter?Sign up at https://mattermost.com/security-updates/.');
-    });
-
-    it('should show newsletter related opt-in or text for cloud', async () => {
-        jest.spyOn(useCWSAvailabilityCheckAll, 'default').mockImplementation(() => useCWSAvailabilityCheckAll.CSWAvailabilityCheckTypes.Available);
-        mockLicense = {IsLicensed: 'true', Cloud: 'true'};
-
-        const {container: signupContainer} = renderWithContext(
-            <Signup/>,
-        );
-
-        screen.getByTestId('signup-body-card-form-check-newsletter');
-        const checkInput = screen.getByTestId('signup-body-card-form-check-newsletter');
-        expect(checkInput).toHaveAttribute('type', 'checkbox');
-
-        expect(signupContainer).toHaveTextContent('I would like to receive Mattermost security updates via newsletter. By subscribing, I consent to receive emails from Mattermost with product updates, promotions, and company news. I have read the Privacy Policy and understand that I can unsubscribe at any time');
+        expect(screen.queryByTestId('signup-body-card-form-check-newsletter')).not.toBeInTheDocument();
+        expect(signupContainer).not.toHaveTextContent('newsletter');
     });
 });

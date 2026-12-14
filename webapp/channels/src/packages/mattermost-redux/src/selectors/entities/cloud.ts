@@ -10,8 +10,6 @@ import type {
 } from '@mattermost/types/cloud';
 import type {GlobalState} from '@mattermost/types/store';
 
-import {getLicense} from './general';
-
 export function getCloudLimits(state: GlobalState): Limits {
     return state.entities.cloud.limits.limits;
 }
@@ -61,7 +59,8 @@ export function checkHadPriorTrial(state: GlobalState): boolean {
     return Boolean(subscription?.is_free_trial === 'false' && subscription?.trial_end_at > 0);
 }
 
+// This build never runs as Mattermost Cloud.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function isCurrentLicenseCloud(state: GlobalState): boolean {
-    const license = getLicense(state);
-    return license?.Cloud === 'true';
+    return false;
 }

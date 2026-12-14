@@ -9,7 +9,6 @@ import * as UserActions from 'mattermost-redux/actions/users';
 import {Client4} from 'mattermost-redux/client';
 
 import {emitUserLoggedOutEvent} from 'actions/global_actions';
-import {trackEvent} from 'actions/telemetry_actions.jsx';
 import {getOnNavigationConfirmed} from 'selectors/views/admin';
 import store from 'stores/redux_store';
 
@@ -124,33 +123,6 @@ export async function samlCertificateStatus(success, error) {
         success(data);
     } else if (err && error) {
         error({id: err.server_error_id, ...err});
-    }
-}
-
-export async function getIPFilters(success, error) {
-    const {data, error: err} = await dispatch(AdminActions.getIPFilters());
-    if (data && success) {
-        success(data);
-    } else if (err && error) {
-        error(err);
-    }
-}
-
-export async function getCurrentIP(success, error) {
-    const {data, error: err} = await dispatch(AdminActions.getCurrentIP());
-    if (data && success) {
-        success(data);
-    } else if (err && error) {
-        error(err);
-    }
-}
-
-export async function applyIPFilters(ipList, success, error) {
-    const {data, error: err} = await dispatch(AdminActions.applyIPFilters(ipList));
-    if (data && success) {
-        success(data);
-    } else if (err && error) {
-        error(err);
     }
 }
 
@@ -549,39 +521,6 @@ export async function setSamlIdpCertificateFromMetadata(success, error, certData
     }
 }
 
-export function upgradeToE0() {
-    return async () => {
-        trackEvent('api', 'upgrade_to_e0_requested');
-        const data = await Client4.upgradeToEnterprise();
-        return data;
-    };
-}
-
-export function upgradeToE0Status() {
-    return async () => {
-        const data = await Client4.upgradeToEnterpriseStatus();
-        return data;
-    };
-}
-
-export function isAllowedToUpgradeToEnterprise() {
-    return async () => {
-        try {
-            await Client4.isAllowedToUpgradeToEnterprise();
-            return {data: true};
-        } catch (error) {
-            return {error};
-        }
-    };
-}
-
-export function restartServer() {
-    return async () => {
-        const data = await Client4.restartServer();
-        return data;
-    };
-}
-
 export function ping(getServerStatus, deviceId) {
     return async () => {
         const data = await Client4.ping(getServerStatus, deviceId);
@@ -589,16 +528,3 @@ export function ping(getServerStatus, deviceId) {
     };
 }
 
-export function requestTrialLicense(requestLicenseBody, page) {
-    return async () => {
-        try {
-            trackEvent('api', 'api_request_trial_license', {from_page: page});
-
-            const response = await Client4.requestTrialLicense(requestLicenseBody);
-            return {data: response};
-        } catch (e) {
-            // In the event that the status code returned is 451, this request has been blocked because it originated from an embargoed country_dropdown
-            return {error: e.message, data: {status: e.status_code}};
-        }
-    };
-}

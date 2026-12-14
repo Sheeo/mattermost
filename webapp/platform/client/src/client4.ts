@@ -27,28 +27,14 @@ import type {
 } from '@mattermost/types/channels';
 import type {Options, StatusOK, ClientResponse, FetchPaginatedThreadOptions, OptsSignalExt} from '@mattermost/types/client4';
 import {LogLevel} from '@mattermost/types/client4';
-import type {
-    Address,
-    Product,
-    CloudCustomer,
-    CloudCustomerPatch,
-    Invoice,
-    Limits,
-    NotifyAdminRequest,
-    Subscription,
-    ValidBusinessEmail,
-    NewsletterRequestBody,
-    Installation,
-} from '@mattermost/types/cloud';
+import type {NotifyAdminRequest} from '@mattermost/types/cloud';
 import type {Compliance} from '@mattermost/types/compliance';
 import type {
     ClientConfig,
     ClientLicense,
     DataRetentionPolicy,
-    License,
     AdminConfig,
     EnvironmentConfig,
-    RequestLicenseBody,
     AllowedIPRanges,
     AllowedIPRange,
     FetchIPResponse,
@@ -95,7 +81,6 @@ import type {
     SubmitDialogResponse,
 } from '@mattermost/types/integrations';
 import type {Job, JobTypeBase} from '@mattermost/types/jobs';
-import type {ServerLimits} from '@mattermost/types/limits';
 import type {
     MarketplaceApp,
     MarketplacePlugin,
@@ -107,9 +92,8 @@ import type {
     PluginsResponse,
     PluginStatus,
 } from '@mattermost/types/plugins';
-import type {Post, PostList, PostSearchResults, PostsUsageResponse, TeamsUsageResponse, PaginatedPostList, FilesUsageResponse, PostAcknowledgement, PostAnalytics, PostInfo} from '@mattermost/types/posts';
+import type {Post, PostList, PostSearchResults, PaginatedPostList, PostAcknowledgement, PostAnalytics, PostInfo} from '@mattermost/types/posts';
 import type {PreferenceType} from '@mattermost/types/preferences';
-import type {ProductNotices} from '@mattermost/types/product_notices';
 import type {UserPropertyField, UserPropertyFieldPatch} from '@mattermost/types/properties';
 import type {Reaction} from '@mattermost/types/reactions';
 import type {RemoteCluster, RemoteClusterAcceptInvite, RemoteClusterPatch, RemoteClusterWithPassword} from '@mattermost/types/remote_clusters';
@@ -486,22 +470,6 @@ export default class Client4 {
         return `${this.getGroupsRoute()}/${groupID}`;
     }
 
-    getNoticesRoute() {
-        return `${this.getBaseRoute()}/system/notices`;
-    }
-
-    getCloudRoute() {
-        return `${this.getBaseRoute()}/cloud`;
-    }
-
-    getHostedCustomerRoute() {
-        return `${this.getBaseRoute()}/hosted_customer`;
-    }
-
-    getUsageRoute() {
-        return `${this.getBaseRoute()}/usage`;
-    }
-
     getPermissionsRoute() {
         return `${this.getBaseRoute()}/permissions`;
     }
@@ -524,14 +492,6 @@ export default class Client4 {
 
     getReportsRoute(): string {
         return `${this.getBaseRoute()}/reports`;
-    }
-
-    getLimitsRoute(): string {
-        return `${this.getBaseRoute()}/limits`;
-    }
-
-    getServerLimitsRoute() {
-        return `${this.getLimitsRoute()}/server`;
     }
 
     getClientMetricsRoute() {
@@ -1230,15 +1190,6 @@ export default class Client4 {
     };
 
     // Limits Routes
-
-    getServerLimits = () => {
-        return this.doFetchWithResponse<ServerLimits>(
-            `${this.getServerLimitsRoute()}`,
-            {
-                method: 'get',
-            },
-        );
-    };
 
     // Team Routes
 
@@ -2609,37 +2560,6 @@ export default class Client4 {
         );
     };
 
-    upgradeToEnterprise = async () => {
-        return this.doFetch<StatusOK>(
-            `${this.getBaseRoute()}/upgrade_to_enterprise`,
-            {method: 'post'},
-        );
-    };
-
-    upgradeToEnterpriseStatus = async () => {
-        return this.doFetch<{
-            percentage: number;
-            error: string | null;
-        }>(
-            `${this.getBaseRoute()}/upgrade_to_enterprise/status`,
-            {method: 'get'},
-        );
-    };
-
-    isAllowedToUpgradeToEnterprise = async () => {
-        return this.doFetch<StatusOK>(
-            `${this.getBaseRoute()}/upgrade_to_enterprise/allowed`,
-            {method: 'get'},
-        );
-    };
-
-    restartServer = async () => {
-        return this.doFetch<StatusOK>(
-            `${this.getBaseRoute()}/restart`,
-            {method: 'post'},
-        );
-    };
-
     logClientError = (message: string, level = LogLevel.Error) => {
         const url = `${this.getBaseRoute()}/logs`;
 
@@ -2668,15 +2588,6 @@ export default class Client4 {
     getClientLicenseOld = () => {
         return this.doFetch<ClientLicense>(
             `${this.getBaseRoute()}/license/client?format=old`,
-            {method: 'get'},
-        );
-    };
-
-    getLicenseLoadMetric = () => {
-        return this.doFetch<{
-            load: number;
-        }>(
-            `${this.getBaseRoute()}/license/load_metric`,
             {method: 'get'},
         );
     };
@@ -3568,42 +3479,6 @@ export default class Client4 {
         );
     };
 
-    uploadLicense = (fileData: File) => {
-        const formData = new FormData();
-        formData.append('license', fileData);
-
-        const request: any = {
-            method: 'post',
-            body: formData,
-        };
-
-        return this.doFetch<License>(
-            `${this.getBaseRoute()}/license`,
-            request,
-        );
-    };
-
-    requestTrialLicense = (body: RequestLicenseBody) => {
-        return this.doFetchWithResponse<ClientLicense>(
-            `${this.getBaseRoute()}/trial-license`,
-            {method: 'POST', body: JSON.stringify(body)},
-        );
-    };
-
-    removeLicense = () => {
-        return this.doFetch<StatusOK>(
-            `${this.getBaseRoute()}/license`,
-            {method: 'delete'},
-        );
-    };
-
-    getPrevTrialLicense = () => {
-        return this.doFetch<ClientLicense>(
-            `${this.getBaseRoute()}/trial-license/prev`,
-            {method: 'get'},
-        );
-    };
-
     getAnalytics = (name = 'standard', teamId = '') => {
         return this.doFetch<AnalyticsRow[]>(
             `${this.getBaseRoute()}/analytics/old${buildQueryString({name, team_id: teamId})}`,
@@ -4067,121 +3942,11 @@ export default class Client4 {
     };
 
     // Cloud routes
-    getCloudProducts = (includeLegacyProducts?: boolean) => {
-        let query = '';
-        if (includeLegacyProducts) {
-            query = '?include_legacy=true';
-        }
-        return this.doFetch<Product[]>(
-            `${this.getCloudRoute()}/products${query}`, {method: 'get'},
-        );
-    };
-
-    subscribeToNewsletter = (newletterRequestBody: NewsletterRequestBody) => {
-        return this.doFetch<StatusOK>(
-            `${this.getHostedCustomerRoute()}/subscribe-newsletter`,
-            {method: 'post', body: JSON.stringify(newletterRequestBody)},
-        );
-    };
-
-    cwsAvailabilityCheck = () => {
-        return this.doFetchWithResponse(
-            `${this.getCloudRoute()}/check-cws-connection`,
-            {method: 'get'},
-        );
-    };
-
-    getCloudCustomer = () => {
-        return this.doFetch<CloudCustomer>(
-            `${this.getCloudRoute()}/customer`, {method: 'get'},
-        );
-    };
-
-    updateCloudCustomer = (customerPatch: CloudCustomerPatch) => {
-        return this.doFetch<CloudCustomer>(
-            `${this.getCloudRoute()}/customer`,
-            {method: 'put', body: JSON.stringify(customerPatch)},
-        );
-    };
-
-    updateCloudCustomerAddress = (address: Address) => {
-        return this.doFetch<CloudCustomer>(
-            `${this.getCloudRoute()}/customer/address`,
-            {method: 'put', body: JSON.stringify(address)},
-        );
-    };
 
     notifyAdmin = (req: NotifyAdminRequest) => {
         return this.doFetchWithResponse<StatusOK>(
             `${this.getUsersRoute()}/notify-admin`,
             {method: 'post', body: JSON.stringify(req)},
-        );
-    };
-
-    validateBusinessEmail = (email = '') => {
-        return this.doFetchWithResponse<ValidBusinessEmail>(
-            `${this.getCloudRoute()}/validate-business-email`,
-            {method: 'post', body: JSON.stringify({email})},
-        );
-    };
-
-    validateWorkspaceBusinessEmail = () => {
-        return this.doFetchWithResponse<ValidBusinessEmail>(
-            `${this.getCloudRoute()}/validate-workspace-business-email`,
-            {method: 'post'},
-        );
-    };
-
-    getSubscription = () => {
-        return this.doFetch<Subscription>(
-            `${this.getCloudRoute()}/subscription`,
-            {method: 'get'},
-        );
-    };
-
-    getInstallation = () => {
-        return this.doFetch<Installation>(
-            `${this.getCloudRoute()}/installation`,
-            {method: 'get'},
-        );
-    };
-
-    getInvoices = () => {
-        return this.doFetch<Invoice[]>(
-            `${this.getCloudRoute()}/subscription/invoices`,
-            {method: 'get'},
-        );
-    };
-
-    getInvoicePdfUrl = (invoiceId: string) => {
-        return `${this.getCloudRoute()}/subscription/invoices/${invoiceId}/pdf`;
-    };
-
-    getCloudLimits = () => {
-        return this.doFetch<Limits>(
-            `${this.getCloudRoute()}/limits`,
-            {method: 'get'},
-        );
-    };
-
-    getPostsUsage = () => {
-        return this.doFetch<PostsUsageResponse>(
-            `${this.getUsageRoute()}/posts`,
-            {method: 'get'},
-        );
-    };
-
-    getFilesUsage = () => {
-        return this.doFetch<FilesUsageResponse>(
-            `${this.getUsageRoute()}/storage`,
-            {method: 'get'},
-        );
-    };
-
-    getTeamsUsage = () => {
-        return this.doFetch<TeamsUsageResponse>(
-            `${this.getUsageRoute()}/teams`,
-            {method: 'get'},
         );
     };
 
@@ -4220,22 +3985,6 @@ export default class Client4 {
         return this.doFetch<StatusOK>(
             `${this.getBaseRoute()}/saml/certificate/idp`,
             request,
-        );
-    };
-
-    getInProductNotices = (teamId: string, client: string, clientVersion: string) => {
-        return this.doFetch<ProductNotices>(
-            `${this.getNoticesRoute()}/${teamId}?client=${client}&clientVersion=${clientVersion}`,
-            {method: 'get'},
-        );
-    };
-
-    updateNoticesAsViewed = (noticeIds: string[]) => {
-        // Only one notice is marked as viewed at a time so using 0 index
-        this.trackEvent('ui', `notice_seen_${noticeIds[0]}`);
-        return this.doFetch<StatusOK>(
-            `${this.getNoticesRoute()}/view`,
-            {method: 'put', body: JSON.stringify(noticeIds)},
         );
     };
 
