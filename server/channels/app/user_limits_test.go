@@ -16,7 +16,7 @@ func TestUpdateActiveWithUserLimits(t *testing.T) {
 	mainHelper.Parallel(t)
 
 	t.Run("unlicensed server", func(t *testing.T) {
-		t.Run("reactivation allowed below hard limit", func(t *testing.T) {
+		t.Run("reactivation allowed", func(t *testing.T) {
 			th := Setup(t).InitBasic()
 			defer th.TearDown()
 
@@ -27,63 +27,12 @@ func TestUpdateActiveWithUserLimits(t *testing.T) {
 			require.Nil(t, appErr)
 			require.NotEqual(t, 0, deactivatedUser.DeleteAt)
 
-			// Reactivate user (should succeed - below hard limit)
+			// Reactivate user (should succeed - no user limit)
 			updatedUser, appErr := th.App.UpdateActive(th.Context, th.BasicUser, true)
 			require.Nil(t, appErr)
 			require.Equal(t, int64(0), updatedUser.DeleteAt)
 		})
 
-		t.Run("reactivation blocked at hard limit", func(t *testing.T) {
-			th := SetupWithStoreMock(t)
-			defer th.TearDown()
-
-			th.App.Srv().SetLicense(nil)
-
-			// Mock user count at hard limit
-			mockUserStore := storemocks.UserStore{}
-			mockUserStore.On("Count", mock.Anything).Return(int64(5000), nil) // At 5000 hard limit
-			mockStore := th.App.Srv().Store().(*storemocks.Store)
-			mockStore.On("User").Return(&mockUserStore)
-
-			user := &model.User{
-				Id:       model.NewId(),
-				Email:    "test@example.com",
-				Username: "testuser",
-				DeleteAt: model.GetMillis(),
-			}
-
-			// Try to reactivate user (should fail)
-			updatedUser, appErr := th.App.UpdateActive(th.Context, user, true)
-			require.NotNil(t, appErr)
-			require.Nil(t, updatedUser)
-			require.Equal(t, "app.user.update_active.user_limit.exceeded", appErr.Id)
-		})
-
-		t.Run("reactivation blocked above hard limit", func(t *testing.T) {
-			th := SetupWithStoreMock(t)
-			defer th.TearDown()
-
-			th.App.Srv().SetLicense(nil)
-
-			// Mock user count to exceed hard limit
-			mockUserStore := storemocks.UserStore{}
-			mockUserStore.On("Count", mock.Anything).Return(int64(6000), nil) // Over 5000 hard limit
-			mockStore := th.App.Srv().Store().(*storemocks.Store)
-			mockStore.On("User").Return(&mockUserStore)
-
-			user := &model.User{
-				Id:       model.NewId(),
-				Email:    "test@example.com",
-				Username: "testuser",
-				DeleteAt: model.GetMillis(),
-			}
-
-			// Try to reactivate user (should fail)
-			updatedUser, appErr := th.App.UpdateActive(th.Context, user, true)
-			require.NotNil(t, appErr)
-			require.Nil(t, updatedUser)
-			require.Equal(t, "app.user.update_active.user_limit.exceeded", appErr.Id)
-		})
 	})
 
 	t.Run("licensed server with seat count enforcement", func(t *testing.T) {
@@ -401,13 +350,13 @@ func TestCreateUserOrGuestSeatCountEnforcement(t *testing.T) {
 		require.Equal(t, "seat_test_user", createdUser.Username)
 	})
 
-	t.Run("no license - uses existing hard limit logic", func(t *testing.T) {
+	t.Run("no license - no user limit", func(t *testing.T) {
 		th := Setup(t).InitBasic()
 		defer th.TearDown()
 
 		th.App.Srv().SetLicense(nil)
 
-		// Should allow creation under hard limit
+		// Should allow creation: unlicensed servers have no user limit
 		user := &model.User{
 			Email:         "TestSeatCount@example.com",
 			Username:      "seat_test_user",

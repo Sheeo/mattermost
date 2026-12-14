@@ -9,20 +9,12 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-const (
-	maxUsersLimit     = 2_500
-	maxUsersHardLimit = 5_000
-)
-
 func (a *App) GetServerLimits() (*model.ServerLimits, *model.AppError) {
 	limits := &model.ServerLimits{}
 	license := a.License()
 
-	if license == nil && maxUsersLimit > 0 {
-		// Enforce hard-coded limits for unlicensed servers (no grace period).
-		limits.MaxUsersLimit = maxUsersLimit
-		limits.MaxUsersHardLimit = maxUsersHardLimit
-	} else if license != nil && license.IsSeatCountEnforced && license.Features != nil && license.Features.Users != nil {
+	// Unlicensed servers have no user limits.
+	if license != nil && license.IsSeatCountEnforced && license.Features != nil && license.Features.Users != nil {
 		// Enforce license limits as required by the license with configurable extra users.
 		licenseUserLimit := int64(*license.Features.Users)
 		limits.MaxUsersLimit = licenseUserLimit

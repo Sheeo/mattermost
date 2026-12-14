@@ -15,7 +15,7 @@ import (
 func TestGetServerLimits(t *testing.T) {
 	mainHelper.Parallel(t)
 
-	t.Run("unlicensed server shows hard-coded limits", func(t *testing.T) {
+	t.Run("unlicensed server shows no limits", func(t *testing.T) {
 		th := Setup(t).InitBasic()
 		defer th.TearDown()
 
@@ -26,8 +26,8 @@ func TestGetServerLimits(t *testing.T) {
 
 		// InitBasic creates 3 users by default
 		require.Equal(t, int64(3), serverLimits.ActiveUserCount)
-		require.Equal(t, int64(2500), serverLimits.MaxUsersLimit)
-		require.Equal(t, int64(5000), serverLimits.MaxUsersHardLimit)
+		require.Equal(t, int64(0), serverLimits.MaxUsersLimit)
+		require.Equal(t, int64(0), serverLimits.MaxUsersHardLimit)
 	})
 
 	t.Run("user count should increase on creating new user and decrease on permanently deleting", func(t *testing.T) {
@@ -270,14 +270,14 @@ func TestIsAtUserLimit(t *testing.T) {
 	mainHelper.Parallel(t)
 
 	t.Run("unlicensed server", func(t *testing.T) {
-		t.Run("below hard limit", func(t *testing.T) {
+		t.Run("not limited at 4000 users", func(t *testing.T) {
 			th := SetupWithStoreMock(t)
 			defer th.TearDown()
 
 			th.App.Srv().SetLicense(nil)
 
 			mockUserStore := storemocks.UserStore{}
-			mockUserStore.On("Count", mock.Anything).Return(int64(4000), nil) // Under hard limit of 5000
+			mockUserStore.On("Count", mock.Anything).Return(int64(4000), nil)
 			mockStore := th.App.Srv().Store().(*storemocks.Store)
 			mockStore.On("User").Return(&mockUserStore)
 
@@ -286,36 +286,36 @@ func TestIsAtUserLimit(t *testing.T) {
 			require.False(t, atLimit)
 		})
 
-		t.Run("at hard limit", func(t *testing.T) {
+		t.Run("not limited at 5000 users", func(t *testing.T) {
 			th := SetupWithStoreMock(t)
 			defer th.TearDown()
 
 			th.App.Srv().SetLicense(nil)
 
 			mockUserStore := storemocks.UserStore{}
-			mockUserStore.On("Count", mock.Anything).Return(int64(5000), nil) // At hard limit of 5000
+			mockUserStore.On("Count", mock.Anything).Return(int64(5000), nil)
 			mockStore := th.App.Srv().Store().(*storemocks.Store)
 			mockStore.On("User").Return(&mockUserStore)
 
 			atLimit, appErr := th.App.isAtUserLimit()
 			require.Nil(t, appErr)
-			require.True(t, atLimit)
+			require.False(t, atLimit)
 		})
 
-		t.Run("above hard limit", func(t *testing.T) {
+		t.Run("not limited at 6000 users", func(t *testing.T) {
 			th := SetupWithStoreMock(t)
 			defer th.TearDown()
 
 			th.App.Srv().SetLicense(nil)
 
 			mockUserStore := storemocks.UserStore{}
-			mockUserStore.On("Count", mock.Anything).Return(int64(6000), nil) // Over hard limit of 5000
+			mockUserStore.On("Count", mock.Anything).Return(int64(6000), nil)
 			mockStore := th.App.Srv().Store().(*storemocks.Store)
 			mockStore.On("User").Return(&mockUserStore)
 
 			atLimit, appErr := th.App.isAtUserLimit()
 			require.Nil(t, appErr)
-			require.True(t, atLimit)
+			require.False(t, atLimit)
 		})
 	})
 
@@ -544,8 +544,8 @@ func TestExtraUsersBehavior(t *testing.T) {
 		serverLimits, appErr := th.App.GetServerLimits()
 		require.Nil(t, appErr)
 
-		// Unlicensed servers use hard-coded limits without extra users
-		require.Equal(t, int64(2500), serverLimits.MaxUsersLimit)
-		require.Equal(t, int64(5000), serverLimits.MaxUsersHardLimit)
+		// Unlicensed servers have no limits
+		require.Equal(t, int64(0), serverLimits.MaxUsersLimit)
+		require.Equal(t, int64(0), serverLimits.MaxUsersHardLimit)
 	})
 }
