@@ -150,7 +150,7 @@ func TestCreateScheme(t *testing.T) {
 		Scope:       model.SchemeScopeTeam,
 	}
 	_, r6, _ := th.SystemAdminClient.CreateScheme(context.Background(), scheme6)
-	CheckNotImplementedStatus(t, r6)
+	CheckCreatedStatus(t, r6) // no license is required
 
 	// Create scheme with a Professional SKU license but no explicit 'custom_permissions_schemes' license feature.
 	lic := &model.License{
@@ -683,10 +683,10 @@ func TestPatchScheme(t *testing.T) {
 	require.Error(t, err)
 	CheckForbiddenStatus(t, r10)
 
-	// Test without license.
+	// Test without license: no license is required.
 	th.App.Srv().SetLicense(nil)
 	_, r11, _ := th.SystemAdminClient.PatchScheme(context.Background(), s6.Id, schemePatch)
-	CheckNotImplementedStatus(t, r11)
+	CheckOKStatus(t, r11)
 
 	// Patch scheme with a Professional SKU license but no explicit 'custom_permissions_schemes' license feature.
 	lic := &model.License{
@@ -901,11 +901,10 @@ func TestDeleteScheme(t *testing.T) {
 		require.Error(t, err)
 		CheckForbiddenStatus(t, r4)
 
-		// Test without license.
+		// Test without license: no license is required.
 		th.App.Srv().SetLicense(nil)
-		r5, err := th.SystemAdminClient.DeleteScheme(context.Background(), s1.Id)
-		require.Error(t, err)
-		CheckNotImplementedStatus(t, r5)
+		_, err = th.SystemAdminClient.DeleteScheme(context.Background(), s1.Id)
+		require.NoError(t, err)
 
 		// Delete scheme with a Professional SKU license but no explicit 'custom_permissions_schemes' license feature.
 		lic := &model.License{

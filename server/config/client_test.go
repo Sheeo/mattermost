@@ -183,7 +183,18 @@ func TestGetClientConfig(t *testing.T) {
 				SkuShortName: "other",
 			},
 			map[string]string{
-				"EnableCustomGroups": "false",
+				"EnableCustomGroups": "true",
+			},
+		},
+		{
+			"Custom groups, scheduled posts and acknowledgements without a license",
+			&model.Config{},
+			"",
+			nil,
+			map[string]string{
+				"EnableCustomGroups":   "true",
+				"ScheduledPosts":       "true",
+				"PostAcknowledgements": "true",
 			},
 		},
 		{
@@ -201,7 +212,20 @@ func TestGetClientConfig(t *testing.T) {
 				SkuShortName: "other",
 			},
 			map[string]string{
-				"ExperimentalSharedChannels": "false",
+				"ExperimentalSharedChannels": "true",
+			},
+		},
+		{
+			"Shared channels without a license",
+			&model.Config{
+				ConnectedWorkspacesSettings: model.ConnectedWorkspacesSettings{
+					EnableSharedChannels: model.NewPointer(true),
+				},
+			},
+			"",
+			nil,
+			map[string]string{
+				"ExperimentalSharedChannels": "true",
 			},
 		},
 		{
@@ -369,6 +393,24 @@ func TestGetLimitedClientConfig(t *testing.T) {
 		license        *model.License
 		expectedFields map[string]string
 	}{
+		{
+			"enforce MFA and custom terms of service without a license",
+			&model.Config{
+				ServiceSettings: model.ServiceSettings{
+					EnableMultifactorAuthentication:  model.NewPointer(true),
+					EnforceMultifactorAuthentication: model.NewPointer(true),
+				},
+				SupportSettings: model.SupportSettings{
+					CustomTermsOfServiceEnabled: model.NewPointer(true),
+				},
+			},
+			"",
+			nil,
+			map[string]string{
+				"EnforceMultifactorAuthentication": "true",
+				"EnableCustomTermsOfService":       "true",
+			},
+		},
 		{
 			"unlicensed",
 			&model.Config{

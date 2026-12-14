@@ -5460,11 +5460,10 @@ func TestUpdateChannelScheme(t *testing.T) {
 	require.Error(t, err)
 	CheckForbiddenStatus(t, resp)
 
-	// Test that a license is required.
+	// Test that a license is not required.
 	th.App.Srv().SetLicense(nil)
-	resp, err = th.SystemAdminClient.UpdateChannelScheme(context.Background(), channel.Id, channelScheme.Id)
-	require.Error(t, err)
-	CheckForbiddenStatus(t, resp)
+	_, err = th.SystemAdminClient.UpdateChannelScheme(context.Background(), channel.Id, channelScheme.Id)
+	require.NoError(t, err)
 	th.App.Srv().SetLicense(model.NewTestLicense(""))
 
 	// Test an invalid scheme scope.
@@ -5629,11 +5628,6 @@ func TestGetChannelModerations(t *testing.T) {
 
 	err := th.App.SetPhase2PermissionsMigrationStatus(true)
 	require.NoError(t, err)
-
-	t.Run("Errors without a license", func(t *testing.T) {
-		_, _, err := th.SystemAdminClient.GetChannelModerations(context.Background(), channel.Id, "")
-		CheckErrorID(t, err, "api.channel.get_channel_moderations.license.error")
-	})
 
 	th.App.Srv().SetLicense(model.NewTestLicense())
 
@@ -5851,11 +5845,6 @@ func TestPatchChannelModerations(t *testing.T) {
 	err := th.App.SetPhase2PermissionsMigrationStatus(true)
 	require.NoError(t, err)
 
-	t.Run("Errors without a license", func(t *testing.T) {
-		_, _, err := th.SystemAdminClient.PatchChannelModerations(context.Background(), channel.Id, emptyPatch)
-		CheckErrorID(t, err, "api.channel.patch_channel_moderations.license.error")
-	})
-
 	th.App.Srv().SetLicense(model.NewTestLicense())
 
 	t.Run("Errors as a non sysadmin", func(t *testing.T) {
@@ -6036,10 +6025,6 @@ func TestGetChannelMemberCountsByGroup(t *testing.T) {
 	defer th.TearDown()
 
 	channel := th.BasicChannel
-	t.Run("Errors without a license", func(t *testing.T) {
-		_, _, err := th.SystemAdminClient.GetChannelMemberCountsByGroup(context.Background(), channel.Id, false, "")
-		CheckErrorID(t, err, "api.channel.channel_member_counts_by_group.license.error")
-	})
 
 	th.App.Srv().SetLicense(model.NewTestLicense())
 

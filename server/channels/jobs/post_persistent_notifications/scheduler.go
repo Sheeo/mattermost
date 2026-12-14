@@ -20,8 +20,9 @@ func (scheduler *Scheduler) NextScheduleTime(cfg *model.Config, _ time.Time, _ b
 }
 
 func MakeScheduler(jobServer *jobs.JobServer, licenseFunc func() *model.License) *Scheduler {
+	// Persistent notifications need no licence; the scheduler always runs.
 	enabledFunc := func(_ *model.Config) bool {
-		return model.MinimumProfessionalLicense(licenseFunc())
+		return true
 	}
 	return &Scheduler{jobs.NewPeriodicScheduler(jobServer, model.JobTypePostPersistentNotifications, 0, enabledFunc)}
 }

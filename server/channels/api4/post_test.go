@@ -410,33 +410,6 @@ func TestCreatePostForPriority(t *testing.T) {
 		CheckBadRequestStatus(t, resp)
 	})
 
-	t.Run("should return statusNotImplemented when min. pro. license not available", func(t *testing.T) {
-		appErr := th.App.Srv().RemoveLicense()
-		require.Nil(t, appErr)
-		defer th.App.Srv().SetLicense(model.NewTestLicenseSKU(model.LicenseShortSkuProfessional))
-		//  for Acknowledment
-		p1 := &model.Post{ChannelId: th.BasicChannel.Id, Message: "test", Metadata: &model.PostMetadata{
-			Priority: &model.PostPriority{
-				Priority:     model.NewPointer("urgent"),
-				RequestedAck: model.NewPointer(true),
-			},
-		}}
-		_, resp, err := client.CreatePost(context.Background(), p1)
-		require.Error(t, err)
-		CheckNotImplementedStatus(t, resp)
-
-		//  for Persistent Notification
-		p2 := &model.Post{ChannelId: th.BasicChannel.Id, Message: "test", Metadata: &model.PostMetadata{
-			Priority: &model.PostPriority{
-				Priority:                model.NewPointer("urgent"),
-				PersistentNotifications: model.NewPointer(true),
-			},
-		}}
-		_, resp, err = client.CreatePost(context.Background(), p2)
-		require.Error(t, err)
-		CheckNotImplementedStatus(t, resp)
-	})
-
 	t.Run("should return forbidden when persistent notification not enabled", func(t *testing.T) {
 		originalSetting := *th.App.Config().ServiceSettings.AllowPersistentNotifications
 		th.App.UpdateConfig(func(cfg *model.Config) {

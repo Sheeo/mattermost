@@ -102,12 +102,6 @@ func (api *API) InitGroup() {
 }
 
 func getGroup(c *Context, w http.ResponseWriter, r *http.Request) {
-	permissionErr := requireLicense(c)
-	if permissionErr != nil {
-		c.Err = permissionErr
-		return
-	}
-
 	c.RequireGroupId()
 	if c.Err != nil {
 		return
@@ -153,11 +147,6 @@ func getGroup(c *Context, w http.ResponseWriter, r *http.Request) {
 }
 
 func createGroup(c *Context, w http.ResponseWriter, r *http.Request) {
-	permissionErr := requireLicense(c)
-	if permissionErr != nil {
-		c.Err = permissionErr
-		return
-	}
 	var group *model.GroupWithUserIds
 	if err := json.NewDecoder(r.Body).Decode(&group); err != nil || group == nil {
 		c.SetInvalidParamWithErr("group", err)
@@ -215,11 +204,6 @@ func createGroup(c *Context, w http.ResponseWriter, r *http.Request) {
 }
 
 func patchGroup(c *Context, w http.ResponseWriter, r *http.Request) {
-	permissionErr := requireLicense(c)
-	if permissionErr != nil {
-		c.Err = permissionErr
-		return
-	}
 	c.RequireGroupId()
 	if c.Err != nil {
 		return
@@ -773,11 +757,6 @@ func verifySchemeAdminAssignmentPermission(c *Context, syncableType model.GroupS
 }
 
 func getGroupMembers(c *Context, w http.ResponseWriter, r *http.Request) {
-	permissionErr := requireLicense(c)
-	if permissionErr != nil {
-		c.Err = permissionErr
-		return
-	}
 	c.RequireGroupId()
 	if c.Err != nil {
 		return
@@ -1087,12 +1066,6 @@ func getGroupsAssociatedToChannelsByTeam(c *Context, w http.ResponseWriter, r *h
 func getGroups(c *Context, w http.ResponseWriter, r *http.Request) {
 	var teamID, NotAssociatedToChannelID, ChannelIDForMemberCount string
 
-	permissionErr := requireLicense(c)
-	if permissionErr != nil {
-		c.Err = permissionErr
-		return
-	}
-
 	source := c.Params.GroupSource
 
 	onlySyncableSources := r.URL.Query().Get("only_syncable_sources") == "true"
@@ -1257,11 +1230,6 @@ func getGroups(c *Context, w http.ResponseWriter, r *http.Request) {
 }
 
 func deleteGroup(c *Context, w http.ResponseWriter, r *http.Request) {
-	permissionErr := requireLicense(c)
-	if permissionErr != nil {
-		c.Err = permissionErr
-		return
-	}
 	c.RequireGroupId()
 	if c.Err != nil {
 		return
@@ -1311,12 +1279,6 @@ func deleteGroup(c *Context, w http.ResponseWriter, r *http.Request) {
 }
 
 func restoreGroup(c *Context, w http.ResponseWriter, r *http.Request) {
-	permissionErr := requireLicense(c)
-	if permissionErr != nil {
-		c.Err = permissionErr
-		return
-	}
-
 	c.RequireGroupId()
 	if c.Err != nil {
 		return
@@ -1367,11 +1329,6 @@ func restoreGroup(c *Context, w http.ResponseWriter, r *http.Request) {
 }
 
 func addGroupMembers(c *Context, w http.ResponseWriter, r *http.Request) {
-	permissionErr := requireLicense(c)
-	if permissionErr != nil {
-		c.Err = permissionErr
-		return
-	}
 	c.RequireGroupId()
 	if c.Err != nil {
 		return
@@ -1442,11 +1399,6 @@ func addGroupMembers(c *Context, w http.ResponseWriter, r *http.Request) {
 }
 
 func deleteGroupMembers(c *Context, w http.ResponseWriter, r *http.Request) {
-	permissionErr := requireLicense(c)
-	if permissionErr != nil {
-		c.Err = permissionErr
-		return
-	}
 	c.RequireGroupId()
 	if c.Err != nil {
 		return
@@ -1542,22 +1494,16 @@ func hasPermissionToReadGroupMembers(c *web.Context, groupID string) *model.AppE
 //	err := licensedAndConfiguredForGroupBySource(c.App, group.Source)
 //	err.Where = "Api4.getGroup"
 func licensedAndConfiguredForGroupBySource(app *app.App, source model.GroupSource) *model.AppError {
+	// Custom groups need no licence; LDAP and plugin-synced groups still need
+	// an LDAPGroups licence.
 	lic := app.Srv().License()
 
-	if lic == nil {
-		return model.NewAppError("", "api.license_error", nil, "", http.StatusForbidden)
-	}
-
-	if source == model.GroupSourceLdap && !*lic.Features.LDAPGroups {
+	if source == model.GroupSourceLdap && (lic == nil || !*lic.Features.LDAPGroups) {
 		return model.NewAppError("", "api.ldap_groups.license_error", nil, "", http.StatusForbidden)
 	}
 
-	if strings.HasPrefix(string(source), string(model.GroupSourcePluginPrefix)) && !*lic.Features.LDAPGroups {
+	if strings.HasPrefix(string(source), string(model.GroupSourcePluginPrefix)) && (lic == nil || !*lic.Features.LDAPGroups) {
 		return model.NewAppError("", "api.ldap_groups.license_error", nil, "", http.StatusForbidden)
-	}
-
-	if source == model.GroupSourceCustom && !model.MinimumProfessionalLicense(lic) {
-		return model.NewAppError("", "api.custom_groups.license_error", nil, "", http.StatusBadRequest)
 	}
 
 	if source == model.GroupSourceCustom && !*app.Config().ServiceSettings.EnableCustomGroups {

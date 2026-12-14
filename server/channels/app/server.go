@@ -537,19 +537,10 @@ func (s *Server) Channels() *Channels {
 	return s.ch
 }
 
-func (s *Server) startInterClusterServices(license *model.License) error {
-	if license == nil {
-		mlog.Debug("No license provided; Remote Cluster services disabled")
-		return nil
-	}
-
+// startInterClusterServices starts the remote cluster and shared channels
+// services when enabled in config. They do not need a licence.
+func (s *Server) startInterClusterServices(_ *model.License) error {
 	// Remote Cluster service
-
-	// License check (assume enabled if shared channels enabled)
-	if !license.HasRemoteClusterService() && !license.HasSharedChannels() {
-		mlog.Debug("License does not have Remote Cluster services enabled")
-		return nil
-	}
 
 	// Config check
 	if !*s.platform.Config().ConnectedWorkspacesSettings.EnableRemoteClusterService && !*s.platform.Config().ConnectedWorkspacesSettings.EnableSharedChannels {
@@ -573,12 +564,6 @@ func (s *Server) startInterClusterServices(license *model.License) error {
 	s.serviceMux.Unlock()
 
 	// Shared Channels service (depends on remote cluster service)
-
-	// License check
-	if !license.HasSharedChannels() {
-		mlog.Debug("License does not have shared channels enabled")
-		return nil
-	}
 
 	// Config check
 	if !*s.platform.Config().ConnectedWorkspacesSettings.EnableSharedChannels {

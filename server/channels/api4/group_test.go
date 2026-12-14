@@ -32,13 +32,14 @@ func TestGetGroup(t *testing.T) {
 	})
 	assert.Nil(t, appErr)
 
+	// LDAP groups still need an LDAPGroups license.
 	_, response, err := th.Client.GetGroup(context.Background(), g.Id, "")
 	require.Error(t, err)
-	CheckNotImplementedStatus(t, response)
+	CheckForbiddenStatus(t, response)
 
 	_, response, err = th.SystemAdminClient.GetGroup(context.Background(), g.Id, "")
 	require.Error(t, err)
-	CheckNotImplementedStatus(t, response)
+	CheckForbiddenStatus(t, response)
 
 	th.App.Srv().SetLicense(model.NewTestLicense("ldap"))
 
@@ -294,13 +295,14 @@ func TestPatchGroup(t *testing.T) {
 		Description: &newDescription,
 	}
 
+	// LDAP groups still need an LDAPGroups license.
 	_, response, err := th.Client.PatchGroup(context.Background(), g.Id, gp)
 	require.Error(t, err)
-	CheckNotImplementedStatus(t, response)
+	CheckForbiddenStatus(t, response)
 
 	_, response, err = th.SystemAdminClient.PatchGroup(context.Background(), g.Id, gp)
 	require.Error(t, err)
-	CheckNotImplementedStatus(t, response)
+	CheckForbiddenStatus(t, response)
 
 	th.App.Srv().SetLicense(model.NewTestLicenseSKU(model.LicenseShortSkuProfessional, "ldap"))
 
@@ -1949,12 +1951,20 @@ func TestGetGroups(t *testing.T) {
 	}
 
 	t.Run("without license", func(t *testing.T) {
-		opts := baseOpts
 		th.App.Srv().SetLicense(nil)
+
+		// LDAP groups still need an LDAPGroups license.
+		opts := baseOpts
 		groups, response, err := th.SystemAdminClient.GetGroups(context.Background(), opts)
 		require.Error(t, err)
-		CheckNotImplementedStatus(t, response)
+		CheckForbiddenStatus(t, response)
 		assert.Nil(t, groups)
+
+		// Custom groups do not.
+		opts.Source = model.GroupSourceCustom
+		_, response, err = th.SystemAdminClient.GetGroups(context.Background(), opts)
+		require.NoError(t, err)
+		CheckOKStatus(t, response)
 	})
 
 	th.App.Srv().SetLicense(model.NewTestLicenseSKU(model.LicenseShortSkuProfessional))
@@ -2374,7 +2384,7 @@ func TestGetGroupMembers(t *testing.T) {
 	t.Run("Requires ldap license", func(t *testing.T) {
 		members, response, err := th.SystemAdminClient.GetGroupMembers(context.Background(), group.Id)
 		assert.Error(t, err)
-		CheckNotImplementedStatus(t, response)
+		CheckForbiddenStatus(t, response)
 		assert.Nil(t, members)
 	})
 

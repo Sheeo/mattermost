@@ -61,7 +61,7 @@ func TestSendNotifications(t *testing.T) {
 		require.True(t, slices.Contains(mentions, th.BasicUser2.Id), "mentions", mentions)
 	})
 
-	t.Run("license is required for group mention", func(t *testing.T) {
+	t.Run("group mention works without a license", func(t *testing.T) {
 		group := th.CreateGroup()
 		group.AllowReference = true
 		group, updateErr := th.App.UpdateGroup(group)
@@ -79,14 +79,9 @@ func TestSendNotifications(t *testing.T) {
 		groupMentionPost, _, createPostErr := th.App.CreatePost(th.Context, groupMentionPost, th.BasicChannel, model.CreatePostFlags{SetOnline: true})
 		require.Nil(t, createPostErr)
 
+		th.App.Srv().SetLicense(nil)
+
 		mentions, err := th.App.SendNotifications(th.Context, groupMentionPost, th.BasicTeam, th.BasicChannel, th.BasicUser, nil, true)
-		require.NoError(t, err)
-		require.NotNil(t, mentions)
-		require.Len(t, mentions, 0)
-
-		th.App.Srv().SetLicense(getLicWithSkuShortName(model.LicenseShortSkuProfessional))
-
-		mentions, err = th.App.SendNotifications(th.Context, groupMentionPost, th.BasicTeam, th.BasicChannel, th.BasicUser, nil, true)
 		require.NoError(t, err)
 		require.NotNil(t, mentions)
 		require.Len(t, mentions, 1)
@@ -1569,13 +1564,13 @@ func TestAllowGroupMentions(t *testing.T) {
 
 	post := &model.Post{ChannelId: th.BasicChannel.Id, UserId: th.BasicUser.Id}
 
-	t.Run("should return false without the correct license sku short name", func(t *testing.T) {
+	t.Run("should not depend on the license", func(t *testing.T) {
 		tests := map[string]struct {
 			license *model.License
 			want    bool
 		}{
-			"no license":                        {nil, false},
-			"license with wrong SKU short name": {getLicWithSkuShortName("foobar"), false},
+			"no license":                        {nil, true},
+			"license with wrong SKU short name": {getLicWithSkuShortName("foobar"), true},
 			"'professional' license":            {getLicWithSkuShortName(model.LicenseShortSkuProfessional), true},
 			"'enterprise' license":              {getLicWithSkuShortName(model.LicenseShortSkuEnterprise), true},
 		}

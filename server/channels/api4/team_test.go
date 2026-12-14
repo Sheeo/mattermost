@@ -4386,24 +4386,6 @@ func TestInviteGuest(t *testing.T) {
 	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.GuestAccountsSettings.Enable = true })
 	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableEmailInvitations = true })
 
-	t.Run("Guest Account not available in license returns forbidden", func(t *testing.T) {
-		th.App.Srv().SetLicense(model.NewTestLicenseWithFalseDefaults("guest_accounts"))
-
-		guestsInvite := model.GuestsInvite{
-			Emails:   emailList,
-			Channels: []string{th.BasicChannel.Id},
-			Message:  "test message",
-		}
-		buf, err := json.Marshal(guestsInvite)
-		require.NoError(t, err)
-
-		res, err := th.SystemAdminClient.DoAPIPost(context.Background(), "/teams/"+th.BasicTeam.Id+"/invite-guests/email", string(buf))
-
-		require.Equal(t, http.StatusForbidden, res.StatusCode)
-		require.True(t, strings.Contains(err.Error(), "Guest accounts are disabled"))
-		require.Error(t, err)
-	})
-
 	t.Run("Guest Account available in license returns OK", func(t *testing.T) {
 		th.App.Srv().SetLicense(model.NewTestLicense("guest_accounts"))
 
@@ -4628,11 +4610,10 @@ func TestUpdateTeamScheme(t *testing.T) {
 	require.Error(t, err)
 	CheckForbiddenStatus(t, resp)
 
-	// Test that a license is required.
+	// Test that a license is not required.
 	th.App.Srv().SetLicense(nil)
-	resp, err = th.SystemAdminClient.UpdateTeamScheme(context.Background(), team.Id, teamScheme.Id)
-	require.Error(t, err)
-	CheckNotImplementedStatus(t, resp)
+	_, err = th.SystemAdminClient.UpdateTeamScheme(context.Background(), team.Id, teamScheme.Id)
+	require.NoError(t, err)
 	th.App.Srv().SetLicense(model.NewTestLicense(""))
 
 	// Test an invalid scheme scope.

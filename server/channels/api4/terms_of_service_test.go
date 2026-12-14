@@ -10,7 +10,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/public/model"
 )
 
 func TestGetTermsOfService(t *testing.T) {
@@ -47,11 +46,10 @@ func TestCreateTermsOfServiceAdminUser(t *testing.T) {
 	defer th.TearDown()
 	client := th.SystemAdminClient
 
+	// No license is required.
 	termsOfService, _, err := client.CreateTermsOfService(context.Background(), "terms of service new", th.SystemAdminUser.Id)
-	CheckErrorID(t, err, "api.create_terms_of_service.custom_terms_of_service_disabled.app_error")
-	assert.Nil(t, termsOfService)
-
-	th.App.Srv().SetLicense(model.NewTestLicense("EnableCustomTermsOfService"))
+	require.NoError(t, err)
+	assert.NotEmpty(t, termsOfService.Id)
 
 	termsOfService, _, err = client.CreateTermsOfService(context.Background(), "terms of service new_2", th.SystemAdminUser.Id)
 	require.NoError(t, err)
