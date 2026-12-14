@@ -292,13 +292,11 @@ class PermissionSystemSchemeSettings extends React.PureComponent<Props, State> {
             runMemberPromise,
         ];
 
-        if (this.haveGuestAccountsPermissions()) {
-            const guestRoles = this.restoreGuestPermissions(this.deriveRolesFromGuests(this.state.roles.guests));
-            const systemGuestPromise = this.props.actions.editRole(guestRoles.system_guest);
-            const teamGuestPromise = this.props.actions.editRole(guestRoles.team_guest);
-            const channelGuestPromise = this.props.actions.editRole(guestRoles.channel_guest);
-            promises.push(systemGuestPromise, teamGuestPromise, channelGuestPromise);
-        }
+        const guestRoles = this.restoreGuestPermissions(this.deriveRolesFromGuests(this.state.roles.guests));
+        const systemGuestPromise = this.props.actions.editRole(guestRoles.system_guest);
+        const teamGuestPromise = this.props.actions.editRole(guestRoles.team_guest);
+        const channelGuestPromise = this.props.actions.editRole(guestRoles.channel_guest);
+        promises.push(systemGuestPromise, teamGuestPromise, channelGuestPromise);
 
         this.setState({saving: true});
 
@@ -373,16 +371,11 @@ class PermissionSystemSchemeSettings extends React.PureComponent<Props, State> {
         this.props.actions.setNavigationBlocked(true);
     };
 
-    haveGuestAccountsPermissions = () => {
-        return this.props.license.GuestAccountsPermissions === 'true';
-    };
-
     render = () => {
         if (!this.state.loaded) {
             return <LoadingScreen/>;
         }
 
-        const isLicensed = this.props.license?.IsLicensed === 'true';
         return (
             <div className='wrapper--fixed'>
                 <AdminHeader withBackButton={true}>
@@ -421,7 +414,7 @@ class PermissionSystemSchemeSettings extends React.PureComponent<Props, State> {
                             </div>
                         </div>
 
-                        {isLicensed && this.props.config.EnableGuestAccounts === 'true' &&
+                        {this.props.config.EnableGuestAccounts === 'true' &&
                             <AdminPanelTogglable
                                 className='permissions-block'
                                 open={this.state.openRoles.guests}
@@ -436,7 +429,7 @@ class PermissionSystemSchemeSettings extends React.PureComponent<Props, State> {
                                     scope={'system_scope'}
                                     onToggle={this.togglePermission}
                                     selectRow={this.selectRow}
-                                    readOnly={this.props.isDisabled || !this.haveGuestAccountsPermissions()}
+                                    readOnly={Boolean(this.props.isDisabled)}
                                 />
                             </AdminPanelTogglable>}
 

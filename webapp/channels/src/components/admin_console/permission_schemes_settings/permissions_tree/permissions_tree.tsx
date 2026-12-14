@@ -245,7 +245,7 @@ export default class PermissionsTree extends React.PureComponent<Props, State> {
         if (scope === 'team_scope' && this.groups[0].id !== 'teams_team_scope') {
             this.groups[0].id = 'teams_team_scope';
         }
-        if (license?.IsLicensed === 'true' && (license?.LDAPGroups === 'true' || config.EnableCustomGroups === 'true') && !postsGroup.permissions.includes(Permissions.USE_GROUP_MENTIONS)) {
+        if (((license?.IsLicensed === 'true' && license?.LDAPGroups === 'true') || config.EnableCustomGroups === 'true') && !postsGroup.permissions.includes(Permissions.USE_GROUP_MENTIONS)) {
             postsGroup.permissions.push(Permissions.USE_GROUP_MENTIONS);
         }
         postsGroup.permissions.push({
@@ -268,28 +268,26 @@ export default class PermissionsTree extends React.PureComponent<Props, State> {
             privateChannelsGroup.permissions.push(Permissions.CONVERT_PRIVATE_CHANNEL_TO_PUBLIC);
         }
 
-        if (license?.IsLicensed === 'true') {
-            publicChannelsGroup.permissions.push({
-                id: 'manage_public_channel_bookmarks',
-                combined: true,
-                permissions: [
-                    Permissions.ADD_BOOKMARK_PUBLIC_CHANNEL,
-                    Permissions.EDIT_BOOKMARK_PUBLIC_CHANNEL,
-                    Permissions.DELETE_BOOKMARK_PUBLIC_CHANNEL,
-                    Permissions.ORDER_BOOKMARK_PUBLIC_CHANNEL,
-                ],
-            });
-            privateChannelsGroup.permissions.push({
-                id: 'manage_private_channel_bookmarks',
-                combined: true,
-                permissions: [
-                    Permissions.ADD_BOOKMARK_PRIVATE_CHANNEL,
-                    Permissions.EDIT_BOOKMARK_PRIVATE_CHANNEL,
-                    Permissions.DELETE_BOOKMARK_PRIVATE_CHANNEL,
-                    Permissions.ORDER_BOOKMARK_PRIVATE_CHANNEL,
-                ],
-            });
-        }
+        publicChannelsGroup.permissions.push({
+            id: 'manage_public_channel_bookmarks',
+            combined: true,
+            permissions: [
+                Permissions.ADD_BOOKMARK_PUBLIC_CHANNEL,
+                Permissions.EDIT_BOOKMARK_PUBLIC_CHANNEL,
+                Permissions.DELETE_BOOKMARK_PUBLIC_CHANNEL,
+                Permissions.ORDER_BOOKMARK_PUBLIC_CHANNEL,
+            ],
+        });
+        privateChannelsGroup.permissions.push({
+            id: 'manage_private_channel_bookmarks',
+            combined: true,
+            permissions: [
+                Permissions.ADD_BOOKMARK_PRIVATE_CHANNEL,
+                Permissions.EDIT_BOOKMARK_PRIVATE_CHANNEL,
+                Permissions.DELETE_BOOKMARK_PRIVATE_CHANNEL,
+                Permissions.ORDER_BOOKMARK_PRIVATE_CHANNEL,
+            ],
+        });
 
         if (isMinimumEnterpriseAdvancedLicense(license)) {
             publicChannelsGroup.permissions.push(Permissions.MANAGE_PUBLIC_CHANNEL_BANNER);

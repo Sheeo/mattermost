@@ -36,10 +36,9 @@ export function initializeTeam(team: Team): ActionFuncAsync<Team> {
         }
 
         const license = getLicense(state);
+        const ldapGroupsLicensed = license?.IsLicensed === 'true' && license?.LDAPGroups === 'true';
         const customGroupEnabled = isCustomGroupsEnabled(state);
-        if (license &&
-            license.IsLicensed === 'true' &&
-            (license.LDAPGroups === 'true' || customGroupEnabled)) {
+        if (ldapGroupsLicensed || customGroupEnabled) {
             const groupsParams: GetGroupsParams = {
                 filter_allow_reference: false,
                 page: 0,
@@ -57,11 +56,11 @@ export function initializeTeam(team: Team): ActionFuncAsync<Team> {
                 dispatch(getGroupsByUserIdPaginated(myGroupsParams));
             }
 
-            if (license.LDAPGroups === 'true') {
+            if (ldapGroupsLicensed) {
                 dispatch(getAllGroupsAssociatedToChannelsInTeam(team.id, true));
             }
 
-            if (team.group_constrained && license.LDAPGroups === 'true') {
+            if (team.group_constrained && ldapGroupsLicensed) {
                 dispatch(getAllGroupsAssociatedToTeam(team.id, true));
             } else {
                 dispatch(getGroups(groupsParams));

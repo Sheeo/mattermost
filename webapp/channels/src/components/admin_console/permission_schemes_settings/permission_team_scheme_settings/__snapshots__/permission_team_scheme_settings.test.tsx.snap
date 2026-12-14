@@ -987,7 +987,7 @@ exports[`components/admin_console/permission_schemes_settings/permission_team_sc
       >
         <Connect(GuestPermissionsTree)
           onToggle={[Function]}
-          readOnly={true}
+          readOnly={false}
           role={
             Object {
               "displayName": "Guests",

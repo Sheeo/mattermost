@@ -23,10 +23,6 @@ describe('components/admin_console/permission_schemes_settings/permission_scheme
             loadSchemes: jest.fn(() => Promise.resolve({})),
             loadSchemeTeams: jest.fn(),
         },
-        license: {
-            CustomPermissionsSchemes: 'true',
-            SkuShortName: '',
-        },
         ...{} as RouteComponentProps,
     };
 

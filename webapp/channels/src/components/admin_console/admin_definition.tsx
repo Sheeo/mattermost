@@ -398,10 +398,7 @@ const AdminDefinition: AdminDefinitionType = {
             },
             system_role: {
                 url: `user_management/system_roles/:role_id(${ID_PATH_PATTERN})`,
-                isHidden: it.any(
-                    it.not(it.licensedForFeature('LDAPGroups')),
-                    it.not(it.userHasReadPermissionOnResource(RESOURCE_KEYS.USER_MANAGEMENT.SYSTEM_ROLES)),
-                ),
+                isHidden: it.not(it.userHasReadPermissionOnResource(RESOURCE_KEYS.USER_MANAGEMENT.SYSTEM_ROLES)),
                 isDisabled: it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.USER_MANAGEMENT.SYSTEM_ROLES)),
                 schema: {
                     id: 'SystemRole',
@@ -411,10 +408,7 @@ const AdminDefinition: AdminDefinitionType = {
             system_roles: {
                 url: 'user_management/system_roles',
                 title: defineMessage({id: 'admin.sidebar.systemRoles', defaultMessage: 'Delegated Granular Administration'}),
-                isHidden: it.any(
-                    it.not(it.licensedForFeature('LDAPGroups')),
-                    it.not(it.userHasReadPermissionOnResource(RESOURCE_KEYS.USER_MANAGEMENT.SYSTEM_ROLES)),
-                ),
+                isHidden: it.not(it.userHasReadPermissionOnResource(RESOURCE_KEYS.USER_MANAGEMENT.SYSTEM_ROLES)),
                 isDisabled: it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.USER_MANAGEMENT.SYSTEM_ROLES)),
                 schema: {
                     id: 'SystemRoles',
@@ -2402,9 +2396,6 @@ const AdminDefinition: AdminDefinitionType = {
                             label: defineMessage({id: 'admin.team.customUserGroupsTitle', defaultMessage: 'Enable Custom User Groups: '}),
                             help_text: defineMessage({id: 'admin.team.customUserGroupsDescription', defaultMessage: 'When true, users with appropriate permissions can create custom user groups and enables at-mentions for those groups.'}),
                             isDisabled: it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.SITE.USERS_AND_TEAMS)),
-                            isHidden: it.not(it.any(
-                                it.minLicenseTier(LicenseSkus.Professional),
-                            )),
                         },
                         {
                             type: 'text',
@@ -2799,7 +2790,6 @@ const AdminDefinition: AdminDefinitionType = {
                             help_text: defineMessage({id: 'admin.posts.scheduledPosts.description', defaultMessage: 'When enabled, users can schedule and send messages in the future.'}),
                             help_text_markdown: false,
                             isDisabled: it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.SITE.POSTS)),
-                            isHidden: it.not(it.licensed),
                         },
                         {
                             type: 'number',
@@ -3252,7 +3242,6 @@ const AdminDefinition: AdminDefinitionType = {
                 isHidden: it.not(it.all(
                     it.configIsTrue('ConnectedWorkspacesSettings', 'EnableSharedChannels'),
                     it.configIsTrue('ConnectedWorkspacesSettings', 'EnableRemoteClusterService'),
-                    it.licensedForFeature('SharedChannels'),
                 )),
                 schema: {
                     id: 'SecureConnectionDetail',
@@ -3266,7 +3255,6 @@ const AdminDefinition: AdminDefinitionType = {
                 isHidden: it.not(it.all(
                     it.configIsTrue('ConnectedWorkspacesSettings', 'EnableSharedChannels'),
                     it.configIsTrue('ConnectedWorkspacesSettings', 'EnableRemoteClusterService'),
-                    it.licensedForFeature('SharedChannels'),
                 )),
                 schema: {
                     id: 'SecureConnections',
@@ -3449,7 +3437,6 @@ const AdminDefinition: AdminDefinitionType = {
                                     </ExternalLink>
                                 ),
                             },
-                            isHidden: it.not(it.licensedForFeature('MFA')),
                             isDisabled: it.any(
                                 it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.AUTHENTICATION.MFA)),
                                 it.stateIsFalse('ServiceSettings.EnableMultifactorAuthentication'),
@@ -4698,10 +4685,7 @@ const AdminDefinition: AdminDefinitionType = {
             guest_access: {
                 url: 'authentication/guest_access',
                 title: defineMessage({id: 'admin.sidebar.guest_access', defaultMessage: 'Guest Access'}),
-                isHidden: it.any(
-                    it.not(it.licensedForFeature('GuestAccounts')),
-                    it.not(it.userHasReadPermissionOnResource(RESOURCE_KEYS.AUTHENTICATION.GUEST_ACCESS)),
-                ),
+                isHidden: it.not(it.userHasReadPermissionOnResource(RESOURCE_KEYS.AUTHENTICATION.GUEST_ACCESS)),
                 schema: {
                     id: 'GuestAccountsSettings',
                     name: defineMessage({id: 'admin.authentication.guest_access', defaultMessage: 'Guest Access'}),
@@ -5418,10 +5402,7 @@ const AdminDefinition: AdminDefinitionType = {
                 url: 'compliance/custom_terms_of_service',
                 title: defineMessage({id: 'admin.sidebar.customTermsOfService', defaultMessage: 'Custom Terms of Service'}),
                 searchableStrings: customTermsOfServiceSearchableStrings,
-                isHidden: it.any(
-                    it.not(it.licensedForFeature('CustomTermsOfService')),
-                    it.not(it.userHasReadPermissionOnResource(RESOURCE_KEYS.COMPLIANCE.CUSTOM_TERMS_OF_SERVICE)),
-                ),
+                isHidden: it.not(it.userHasReadPermissionOnResource(RESOURCE_KEYS.COMPLIANCE.CUSTOM_TERMS_OF_SERVICE)),
                 isDisabled: it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.COMPLIANCE.CUSTOM_TERMS_OF_SERVICE)),
                 schema: {
                     id: 'TermsOfServiceSettings',

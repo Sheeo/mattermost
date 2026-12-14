@@ -160,38 +160,17 @@ describe('components/admin_console/permission_schemes_settings/permission_system
         expect(editRole).toHaveBeenCalledTimes(11);
     });
 
-    test('should save roles based on license', async () => {
-        const license = {
-            IsLicensed: 'true',
-            CustomPermissionsSchemes: 'false',
-            GuestAccountsPermissions: 'false',
-        };
-        let editRole = jest.fn().mockImplementation(() => Promise.resolve({data: {}}));
+    test('should save guest roles without a licence', async () => {
+        const editRole = jest.fn().mockImplementation(() => Promise.resolve({data: {}}));
         const wrapper = shallowWithIntl(
             <PermissionSystemSchemeSettings
                 {...defaultProps}
-                license={license}
+                license={{IsLicensed: 'false'}}
                 actions={{...defaultProps.actions, editRole}}
             />,
         );
-
-        expect(wrapper).toMatchSnapshot();
 
         await getAnyInstance(wrapper).handleSubmit();
-        expect(editRole).toHaveBeenCalledTimes(8);
-        license.GuestAccountsPermissions = 'true';
-        editRole = jest.fn().mockImplementation(() => Promise.resolve({data: {}}));
-        const wrapper2 = shallowWithIntl(
-            <PermissionSystemSchemeSettings
-                {...defaultProps}
-                license={license}
-                actions={{...defaultProps.actions, editRole}}
-            />,
-        );
-
-        expect(wrapper2).toMatchSnapshot();
-
-        await getAnyInstance(wrapper2).handleSubmit();
         expect(editRole).toHaveBeenCalledTimes(11);
     });
 

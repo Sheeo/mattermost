@@ -173,9 +173,11 @@ export default class ChannelDetails extends React.PureComponent<ChannelDetailsPr
     componentDidMount() {
         const {channelID, channel, actions} = this.props;
         if (channelID) {
-            if (this.props.channelModerationEnabled) {
+            if (this.props.channelGroupsEnabled) {
                 actions.getGroups(channelID).
                     then(() => this.setState({groups: this.props.groups}));
+            }
+            if (this.props.channelModerationEnabled) {
                 actions.getChannelModerations(channelID).then(() => this.restrictChannelMentions());
             }
             actions.getChannel(channelID);
@@ -506,7 +508,7 @@ export default class ChannelDetails extends React.PureComponent<ChannelDetailsPr
             }
 
             const actionsToAwait: any[] = [];
-            if (this.props.channelModerationEnabled) {
+            if (this.props.channelGroupsEnabled) {
                 actionsToAwait.push(actions.getGroups(channelID));
             }
             if (isPrivacyChanging) {

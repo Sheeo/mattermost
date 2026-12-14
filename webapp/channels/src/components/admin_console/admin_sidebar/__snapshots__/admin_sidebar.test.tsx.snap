@@ -345,6 +345,17 @@ exports[`components/AdminSidebar should match snapshot 1`] = `
                 />
               }
             />
+            <AdminSidebarSection
+              definitionKey="user_management.system_roles"
+              key="user_management.system_roles"
+              name="user_management/system_roles"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Delegated Granular Administration"
+                  id="admin.sidebar.systemRoles"
+                />
+              }
+            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="environment"
@@ -677,6 +688,17 @@ exports[`components/AdminSidebar should match snapshot 1`] = `
                 />
               }
             />
+            <AdminSidebarSection
+              definitionKey="authentication.guest_access"
+              key="authentication.guest_access"
+              name="authentication/guest_access"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Guest Access"
+                  id="admin.sidebar.guest_access"
+                />
+              }
+            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="plugins"
@@ -783,6 +805,36 @@ exports[`components/AdminSidebar should match snapshot 1`] = `
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Embedding"
                   id="admin.sidebar.embedding"
+                />
+              }
+            />
+          </AdminSidebarCategory>
+          <AdminSidebarCategory
+            definitionKey="compliance"
+            icon={
+              <FormatListBulletedIcon
+                color="currentColor"
+                size={16}
+              />
+            }
+            key="compliance"
+            parentLink="/admin_console"
+            sectionClass=""
+            title={
+              <Memo(MemoizedFormattedMessage)
+                defaultMessage="Compliance"
+                id="admin.sidebar.compliance"
+              />
+            }
+          >
+            <AdminSidebarSection
+              definitionKey="compliance.custom_terms_of_service"
+              key="compliance.custom_terms_of_service"
+              name="compliance/custom_terms_of_service"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Custom Terms of Service"
+                  id="admin.sidebar.customTermsOfService"
                 />
               }
             />
@@ -1017,6 +1069,17 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Permissions"
                   id="admin.sidebar.permissions"
+                />
+              }
+            />
+            <AdminSidebarSection
+              definitionKey="user_management.system_roles"
+              key="user_management.system_roles"
+              name="user_management/system_roles"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Delegated Granular Administration"
+                  id="admin.sidebar.systemRoles"
                 />
               }
             />
@@ -1404,6 +1467,17 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 />
               }
             />
+            <AdminSidebarSection
+              definitionKey="authentication.guest_access"
+              key="authentication.guest_access"
+              name="authentication/guest_access"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Guest Access"
+                  id="admin.sidebar.guest_access"
+                />
+              }
+            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="plugins"
@@ -1540,6 +1614,17 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Audit Logging"
                   id="admin.sidebar.audit_logging_experimental"
+                />
+              }
+            />
+            <AdminSidebarSection
+              definitionKey="compliance.custom_terms_of_service"
+              key="compliance.custom_terms_of_service"
+              name="compliance/custom_terms_of_service"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Custom Terms of Service"
+                  id="admin.sidebar.customTermsOfService"
                 />
               }
             />
@@ -1774,6 +1859,17 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Permissions"
                   id="admin.sidebar.permissions"
+                />
+              }
+            />
+            <AdminSidebarSection
+              definitionKey="user_management.system_roles"
+              key="user_management.system_roles"
+              name="user_management/system_roles"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Delegated Granular Administration"
+                  id="admin.sidebar.systemRoles"
                 />
               }
             />
@@ -2172,6 +2268,17 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 />
               }
             />
+            <AdminSidebarSection
+              definitionKey="authentication.guest_access"
+              key="authentication.guest_access"
+              name="authentication/guest_access"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Guest Access"
+                  id="admin.sidebar.guest_access"
+                />
+              }
+            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="plugins"
@@ -2308,6 +2415,17 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Audit Logging"
                   id="admin.sidebar.audit_logging_experimental"
+                />
+              }
+            />
+            <AdminSidebarSection
+              definitionKey="compliance.custom_terms_of_service"
+              key="compliance.custom_terms_of_service"
+              name="compliance/custom_terms_of_service"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Custom Terms of Service"
+                  id="admin.sidebar.customTermsOfService"
                 />
               }
             />
@@ -2542,6 +2660,17 @@ exports[`components/AdminSidebar should match snapshot with license with profess
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Permissions"
                   id="admin.sidebar.permissions"
+                />
+              }
+            />
+            <AdminSidebarSection
+              definitionKey="user_management.system_roles"
+              key="user_management.system_roles"
+              name="user_management/system_roles"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Delegated Granular Administration"
+                  id="admin.sidebar.systemRoles"
                 />
               }
             />
@@ -2877,6 +3006,17 @@ exports[`components/AdminSidebar should match snapshot with license with profess
                 />
               }
             />
+            <AdminSidebarSection
+              definitionKey="authentication.guest_access"
+              key="authentication.guest_access"
+              name="authentication/guest_access"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Guest Access"
+                  id="admin.sidebar.guest_access"
+                />
+              }
+            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="plugins"
@@ -2983,6 +3123,36 @@ exports[`components/AdminSidebar should match snapshot with license with profess
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Embedding"
                   id="admin.sidebar.embedding"
+                />
+              }
+            />
+          </AdminSidebarCategory>
+          <AdminSidebarCategory
+            definitionKey="compliance"
+            icon={
+              <FormatListBulletedIcon
+                color="currentColor"
+                size={16}
+              />
+            }
+            key="compliance"
+            parentLink="/admin_console"
+            sectionClass=""
+            title={
+              <Memo(MemoizedFormattedMessage)
+                defaultMessage="Compliance"
+                id="admin.sidebar.compliance"
+              />
+            }
+          >
+            <AdminSidebarSection
+              definitionKey="compliance.custom_terms_of_service"
+              key="compliance.custom_terms_of_service"
+              name="compliance/custom_terms_of_service"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Custom Terms of Service"
+                  id="admin.sidebar.customTermsOfService"
                 />
               }
             />
@@ -3217,6 +3387,17 @@ exports[`components/AdminSidebar should match snapshot with workspace optimizati
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Permissions"
                   id="admin.sidebar.permissions"
+                />
+              }
+            />
+            <AdminSidebarSection
+              definitionKey="user_management.system_roles"
+              key="user_management.system_roles"
+              name="user_management/system_roles"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Delegated Granular Administration"
+                  id="admin.sidebar.systemRoles"
                 />
               }
             />
@@ -3552,6 +3733,17 @@ exports[`components/AdminSidebar should match snapshot with workspace optimizati
                 />
               }
             />
+            <AdminSidebarSection
+              definitionKey="authentication.guest_access"
+              key="authentication.guest_access"
+              name="authentication/guest_access"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Guest Access"
+                  id="admin.sidebar.guest_access"
+                />
+              }
+            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="plugins"
@@ -3658,6 +3850,36 @@ exports[`components/AdminSidebar should match snapshot with workspace optimizati
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Embedding"
                   id="admin.sidebar.embedding"
+                />
+              }
+            />
+          </AdminSidebarCategory>
+          <AdminSidebarCategory
+            definitionKey="compliance"
+            icon={
+              <FormatListBulletedIcon
+                color="currentColor"
+                size={16}
+              />
+            }
+            key="compliance"
+            parentLink="/admin_console"
+            sectionClass=""
+            title={
+              <Memo(MemoizedFormattedMessage)
+                defaultMessage="Compliance"
+                id="admin.sidebar.compliance"
+              />
+            }
+          >
+            <AdminSidebarSection
+              definitionKey="compliance.custom_terms_of_service"
+              key="compliance.custom_terms_of_service"
+              name="compliance/custom_terms_of_service"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Custom Terms of Service"
+                  id="admin.sidebar.customTermsOfService"
                 />
               }
             />
@@ -3950,6 +4172,17 @@ exports[`components/AdminSidebar should match snapshot, not prevent the console 
                 />
               }
             />
+            <AdminSidebarSection
+              definitionKey="user_management.system_roles"
+              key="user_management.system_roles"
+              name="user_management/system_roles"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Delegated Granular Administration"
+                  id="admin.sidebar.systemRoles"
+                />
+              }
+            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="environment"
@@ -4282,6 +4515,17 @@ exports[`components/AdminSidebar should match snapshot, not prevent the console 
                 />
               }
             />
+            <AdminSidebarSection
+              definitionKey="authentication.guest_access"
+              key="authentication.guest_access"
+              name="authentication/guest_access"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Guest Access"
+                  id="admin.sidebar.guest_access"
+                />
+              }
+            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="plugins"
@@ -4388,6 +4632,36 @@ exports[`components/AdminSidebar should match snapshot, not prevent the console 
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Embedding"
                   id="admin.sidebar.embedding"
+                />
+              }
+            />
+          </AdminSidebarCategory>
+          <AdminSidebarCategory
+            definitionKey="compliance"
+            icon={
+              <FormatListBulletedIcon
+                color="currentColor"
+                size={16}
+              />
+            }
+            key="compliance"
+            parentLink="/admin_console"
+            sectionClass=""
+            title={
+              <Memo(MemoizedFormattedMessage)
+                defaultMessage="Compliance"
+                id="admin.sidebar.compliance"
+              />
+            }
+          >
+            <AdminSidebarSection
+              definitionKey="compliance.custom_terms_of_service"
+              key="compliance.custom_terms_of_service"
+              name="compliance/custom_terms_of_service"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Custom Terms of Service"
+                  id="admin.sidebar.customTermsOfService"
                 />
               }
             />
@@ -4625,6 +4899,17 @@ exports[`components/AdminSidebar should match snapshot, render plugins without a
                 />
               }
             />
+            <AdminSidebarSection
+              definitionKey="user_management.system_roles"
+              key="user_management.system_roles"
+              name="user_management/system_roles"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Delegated Granular Administration"
+                  id="admin.sidebar.systemRoles"
+                />
+              }
+            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="environment"
@@ -4957,6 +5242,17 @@ exports[`components/AdminSidebar should match snapshot, render plugins without a
                 />
               }
             />
+            <AdminSidebarSection
+              definitionKey="authentication.guest_access"
+              key="authentication.guest_access"
+              name="authentication/guest_access"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Guest Access"
+                  id="admin.sidebar.guest_access"
+                />
+              }
+            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="plugins"
@@ -5063,6 +5359,36 @@ exports[`components/AdminSidebar should match snapshot, render plugins without a
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Embedding"
                   id="admin.sidebar.embedding"
+                />
+              }
+            />
+          </AdminSidebarCategory>
+          <AdminSidebarCategory
+            definitionKey="compliance"
+            icon={
+              <FormatListBulletedIcon
+                color="currentColor"
+                size={16}
+              />
+            }
+            key="compliance"
+            parentLink="/admin_console"
+            sectionClass=""
+            title={
+              <Memo(MemoizedFormattedMessage)
+                defaultMessage="Compliance"
+                id="admin.sidebar.compliance"
+              />
+            }
+          >
+            <AdminSidebarSection
+              definitionKey="compliance.custom_terms_of_service"
+              key="compliance.custom_terms_of_service"
+              name="compliance/custom_terms_of_service"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Custom Terms of Service"
+                  id="admin.sidebar.customTermsOfService"
                 />
               }
             />
@@ -6148,6 +6474,17 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
                 />
               }
             />
+            <AdminSidebarSection
+              definitionKey="user_management.system_roles"
+              key="user_management.system_roles"
+              name="user_management/system_roles"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Delegated Granular Administration"
+                  id="admin.sidebar.systemRoles"
+                />
+              }
+            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="environment"
@@ -6480,6 +6817,17 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
                 />
               }
             />
+            <AdminSidebarSection
+              definitionKey="authentication.guest_access"
+              key="authentication.guest_access"
+              name="authentication/guest_access"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Guest Access"
+                  id="admin.sidebar.guest_access"
+                />
+              }
+            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="plugins"
@@ -6586,6 +6934,36 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Embedding"
                   id="admin.sidebar.embedding"
+                />
+              }
+            />
+          </AdminSidebarCategory>
+          <AdminSidebarCategory
+            definitionKey="compliance"
+            icon={
+              <FormatListBulletedIcon
+                color="currentColor"
+                size={16}
+              />
+            }
+            key="compliance"
+            parentLink="/admin_console"
+            sectionClass=""
+            title={
+              <Memo(MemoizedFormattedMessage)
+                defaultMessage="Compliance"
+                id="admin.sidebar.compliance"
+              />
+            }
+          >
+            <AdminSidebarSection
+              definitionKey="compliance.custom_terms_of_service"
+              key="compliance.custom_terms_of_service"
+              name="compliance/custom_terms_of_service"
+              title={
+                <Memo(MemoizedFormattedMessage)
+                  defaultMessage="Custom Terms of Service"
+                  id="admin.sidebar.customTermsOfService"
                 />
               }
             />

@@ -454,11 +454,9 @@ export default class PermissionTeamSchemeSettings extends React.PureComponent<Pr
         promises.push(teamUserPromise);
         promises.push(channelUserPromise);
 
-        if (this.haveGuestAccountsPermissions()) {
-            const teamGuestPromise = this.props.actions.editRole(teamGuest as Role);
-            const channelGuestPromise = this.props.actions.editRole(channelGuest as Role);
-            promises.push(teamGuestPromise, channelGuestPromise);
-        }
+        const teamGuestPromise = this.props.actions.editRole(teamGuest as Role);
+        const channelGuestPromise = this.props.actions.editRole(channelGuest as Role);
+        promises.push(teamGuestPromise, channelGuestPromise);
 
         const currentTeams = new Set((this.state.teams || this.props.teams || []).map((team) => team.id));
         const serverTeams = new Set((this.props.teams || []).map((team) => team.id));
@@ -567,10 +565,6 @@ export default class PermissionTeamSchemeSettings extends React.PureComponent<Pr
 
     closeAddTeam = () => {
         this.setState({addTeamOpen: false});
-    };
-
-    haveGuestAccountsPermissions = () => {
-        return this.props.license.GuestAccountsPermissions === 'true';
     };
 
     render = () => {
@@ -726,7 +720,7 @@ export default class PermissionTeamSchemeSettings extends React.PureComponent<Pr
                                     scope={'team_scope'}
                                     onToggle={this.togglePermission}
                                     selectRow={this.selectRow}
-                                    readOnly={this.props.isDisabled || !this.haveGuestAccountsPermissions()}
+                                    readOnly={this.props.isDisabled}
                                 />
                             </AdminPanelTogglable>
                         }

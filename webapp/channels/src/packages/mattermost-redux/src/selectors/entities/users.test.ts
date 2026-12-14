@@ -820,7 +820,7 @@ describe('Selectors.Users', () => {
             },
         } as unknown as GlobalState)).toEqual(false);
 
-        // Test unlicensed
+        // Custom terms of service do not need a licence
         expect(Selectors.shouldShowTermsOfService({
             entities: {
                 general: {
@@ -839,7 +839,7 @@ describe('Selectors.Users', () => {
                     },
                 },
             },
-        } as unknown as GlobalState)).toEqual(false);
+        } as unknown as GlobalState)).toEqual(true);
 
         // Test terms already accepted
         expect(Selectors.shouldShowTermsOfService({

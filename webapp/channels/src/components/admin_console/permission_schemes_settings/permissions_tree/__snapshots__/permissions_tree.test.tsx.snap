@@ -74,6 +74,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
               },
               "delete_public_channel",
               "convert_public_channel_to_private",
+              Object {
+                "combined": true,
+                "id": "manage_public_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_public_channel",
+                  "edit_bookmark_public_channel",
+                  "delete_bookmark_public_channel",
+                  "order_bookmark_public_channel",
+                ],
+              },
             ],
           },
           Object {
@@ -90,6 +100,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
                 ],
               },
               "delete_private_channel",
+              Object {
+                "combined": true,
+                "id": "manage_private_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_private_channel",
+                  "edit_bookmark_private_channel",
+                  "delete_bookmark_private_channel",
+                  "order_bookmark_private_channel",
+                ],
+              },
             ],
           },
           Object {
@@ -269,6 +289,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
               },
               "delete_public_channel",
               "convert_public_channel_to_private",
+              Object {
+                "combined": true,
+                "id": "manage_public_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_public_channel",
+                  "edit_bookmark_public_channel",
+                  "delete_bookmark_public_channel",
+                  "order_bookmark_public_channel",
+                ],
+              },
             ],
           },
           Object {
@@ -285,6 +315,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
                 ],
               },
               "delete_private_channel",
+              Object {
+                "combined": true,
+                "id": "manage_private_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_private_channel",
+                  "edit_bookmark_private_channel",
+                  "delete_bookmark_private_channel",
+                  "order_bookmark_private_channel",
+                ],
+              },
             ],
           },
           Object {
@@ -472,6 +512,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
               },
               "delete_public_channel",
               "convert_public_channel_to_private",
+              Object {
+                "combined": true,
+                "id": "manage_public_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_public_channel",
+                  "edit_bookmark_public_channel",
+                  "delete_bookmark_public_channel",
+                  "order_bookmark_public_channel",
+                ],
+              },
             ],
           },
           Object {
@@ -488,6 +538,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
                 ],
               },
               "delete_private_channel",
+              Object {
+                "combined": true,
+                "id": "manage_private_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_private_channel",
+                  "edit_bookmark_private_channel",
+                  "delete_bookmark_private_channel",
+                  "order_bookmark_private_channel",
+                ],
+              },
             ],
           },
           Object {
@@ -664,6 +724,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
               },
               "delete_public_channel",
               "convert_public_channel_to_private",
+              Object {
+                "combined": true,
+                "id": "manage_public_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_public_channel",
+                  "edit_bookmark_public_channel",
+                  "delete_bookmark_public_channel",
+                  "order_bookmark_public_channel",
+                ],
+              },
             ],
           },
           Object {
@@ -680,6 +750,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
                 ],
               },
               "delete_private_channel",
+              Object {
+                "combined": true,
+                "id": "manage_private_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_private_channel",
+                  "edit_bookmark_private_channel",
+                  "delete_bookmark_private_channel",
+                  "order_bookmark_private_channel",
+                ],
+              },
             ],
           },
           Object {
@@ -867,6 +947,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
               },
               "delete_public_channel",
               "convert_public_channel_to_private",
+              Object {
+                "combined": true,
+                "id": "manage_public_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_public_channel",
+                  "edit_bookmark_public_channel",
+                  "delete_bookmark_public_channel",
+                  "order_bookmark_public_channel",
+                ],
+              },
             ],
           },
           Object {
@@ -883,6 +973,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
                 ],
               },
               "delete_private_channel",
+              Object {
+                "combined": true,
+                "id": "manage_private_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_private_channel",
+                  "edit_bookmark_private_channel",
+                  "delete_bookmark_private_channel",
+                  "order_bookmark_private_channel",
+                ],
+              },
             ],
           },
           Object {
@@ -1070,6 +1170,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
               },
               "delete_public_channel",
               "convert_public_channel_to_private",
+              Object {
+                "combined": true,
+                "id": "manage_public_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_public_channel",
+                  "edit_bookmark_public_channel",
+                  "delete_bookmark_public_channel",
+                  "order_bookmark_public_channel",
+                ],
+              },
             ],
           },
           Object {
@@ -1086,6 +1196,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
                 ],
               },
               "delete_private_channel",
+              Object {
+                "combined": true,
+                "id": "manage_private_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_private_channel",
+                  "edit_bookmark_private_channel",
+                  "delete_bookmark_private_channel",
+                  "order_bookmark_private_channel",
+                ],
+              },
             ],
           },
           Object {
@@ -1280,6 +1400,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
               },
               "delete_public_channel",
               "convert_public_channel_to_private",
+              Object {
+                "combined": true,
+                "id": "manage_public_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_public_channel",
+                  "edit_bookmark_public_channel",
+                  "delete_bookmark_public_channel",
+                  "order_bookmark_public_channel",
+                ],
+              },
             ],
           },
           Object {
@@ -1296,6 +1426,16 @@ exports[`components/admin_console/permission_schemes_settings/permission_tree sh
                 ],
               },
               "delete_private_channel",
+              Object {
+                "combined": true,
+                "id": "manage_private_channel_bookmarks",
+                "permissions": Array [
+                  "add_bookmark_private_channel",
+                  "edit_bookmark_private_channel",
+                  "delete_bookmark_private_channel",
+                  "order_bookmark_private_channel",
+                ],
+              },
             ],
           },
           Object {

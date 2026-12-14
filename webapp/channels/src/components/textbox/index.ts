@@ -11,6 +11,7 @@ import Permissions from 'mattermost-redux/constants/permissions';
 import {getConfig, getLicense} from 'mattermost-redux/selectors/entities/general';
 import {getAssociatedGroupsForReference} from 'mattermost-redux/selectors/entities/groups';
 import {makeGetProfilesForThread} from 'mattermost-redux/selectors/entities/posts';
+import {isCustomGroupsEnabled} from 'mattermost-redux/selectors/entities/preferences';
 import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
 import {getCurrentTeamId} from 'mattermost-redux/selectors/entities/teams';
 import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
@@ -34,7 +35,8 @@ const makeMapStateToProps = () => {
     return (state: GlobalState, ownProps: Props) => {
         const teamId = getCurrentTeamId(state);
         const license = getLicense(state);
-        const useGroupMentions = license?.IsLicensed === 'true' && license?.LDAPGroups === 'true' && haveIChannelPermission(state,
+        const groupsEnabled = (license?.IsLicensed === 'true' && license?.LDAPGroups === 'true') || isCustomGroupsEnabled(state);
+        const useGroupMentions = groupsEnabled && haveIChannelPermission(state,
             teamId,
             ownProps.channelId,
             Permissions.USE_GROUP_MENTIONS,

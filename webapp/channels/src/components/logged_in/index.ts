@@ -39,7 +39,7 @@ export function mapStateToProps(state: GlobalState, ownProps: Props) {
         currentUser: getCurrentUser(state),
         currentChannelId,
         isCurrentChannelManuallyUnread: isManuallyUnread(state, currentChannelId),
-        mfaRequired: checkIfMFARequired(getCurrentUser(state), license, config, ownProps.match.url),
+        mfaRequired: checkIfMFARequired(getCurrentUser(state), config, ownProps.match.url),
         showTermsOfService,
         customProfileAttributesEnabled: isEnterpriseLicense(license) && getFeatureFlagValue(state, 'CustomProfileAttributes') === 'true',
     };
