@@ -44,82 +44,7 @@ describe('components/external_link', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
-    it('should attach parameters', () => {
-        const state = {
-            ...initialState,
-            entities: {
-                ...initialState.entities,
-                general: {
-                    ...initialState?.entities?.general,
-                    config: {
-                        DiagnosticsEnabled: 'true',
-                    },
-                },
-            },
-        };
-        renderWithContext(
-            <ExternalLink
-                location='test'
-                href='https://mattermost.com'
-            >
-                {'Click Me'}
-            </ExternalLink>,
-            state,
-        );
-
-        expect(screen.queryByText('Click Me')).toHaveAttribute(
-            'href',
-            expect.stringMatching('utm_source=mattermost&utm_medium=in-product-cloud&utm_content=test&uid=currentUserId&sid='),
-        );
-    });
-
-    it('should use in-product-preview utm_medium for cloud preview workspaces', () => {
-        const state = {
-            ...initialState,
-            entities: {
-                ...initialState.entities,
-                general: {
-                    ...initialState?.entities?.general,
-                    config: {
-                        DiagnosticsEnabled: 'true',
-                    },
-                },
-                cloud: {
-                    subscription: {
-                        is_cloud_preview: true,
-                    },
-                },
-            },
-        };
-        renderWithContext(
-            <ExternalLink
-                location='test'
-                href='https://mattermost.com'
-            >
-                {'Click Me'}
-            </ExternalLink>,
-            state,
-        );
-
-        expect(screen.queryByText('Click Me')).toHaveAttribute(
-            'href',
-            expect.stringMatching('utm_medium=in-product-preview'),
-        );
-    });
-
-    it('should preserve query params that already exist in the href', () => {
-        const state = {
-            ...initialState,
-            entities: {
-                ...initialState.entities,
-                general: {
-                    ...initialState?.entities?.general,
-                    config: {
-                        DiagnosticsEnabled: 'true',
-                    },
-                },
-            },
-        };
+    it('should not add tracking parameters to mattermost.com links', () => {
         renderWithContext(
             <ExternalLink
                 location='test'
@@ -127,13 +52,10 @@ describe('components/external_link', () => {
             >
                 {'Click Me'}
             </ExternalLink>,
-            state,
+            initialState,
         );
 
-        expect(screen.queryByText('Click Me')).toHaveAttribute(
-            'href',
-            'https://mattermost.com/?utm_source=mattermost&utm_medium=in-product-cloud&utm_content=test&uid=currentUserId&sid=&edition=team&server_version=&test=true',
-        );
+        expect(screen.queryByText('Click Me')).toHaveAttribute('href', 'https://mattermost.com?test=true');
     });
 
     it("should not attach parameters if href isn't *.mattermost.com enabled", () => {
@@ -225,7 +147,7 @@ describe('components/external_link', () => {
 
         expect(screen.queryByText('Click Me')).toHaveAttribute(
             'href',
-            'https://mattermost.com/?utm_source=mattermost&utm_medium=in-product-cloud&utm_content=test&uid=currentUserId&sid=&edition=team&server_version=#desktop',
+            'https://mattermost.com#desktop',
         );
     });
 });
