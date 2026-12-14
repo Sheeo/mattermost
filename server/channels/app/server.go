@@ -57,7 +57,6 @@ import (
 	"github.com/mattermost/mattermost/server/v8/channels/jobs/notify_admin"
 	"github.com/mattermost/mattermost/server/v8/channels/jobs/plugins"
 	"github.com/mattermost/mattermost/server/v8/channels/jobs/post_persistent_notifications"
-	"github.com/mattermost/mattermost/server/v8/channels/jobs/product_notices"
 	"github.com/mattermost/mattermost/server/v8/channels/jobs/refresh_materialized_views"
 	"github.com/mattermost/mattermost/server/v8/channels/jobs/resend_invitation_email"
 	"github.com/mattermost/mattermost/server/v8/channels/jobs/s3_path_migration"
@@ -446,16 +445,6 @@ func NewServer(options ...Option) (*Server, error) {
 		s.platform.EnableLoggingMetrics()
 	})
 
-	// if enabled - perform initial product notices fetch
-	if *s.platform.Config().AnnouncementSettings.AdminNoticesEnabled || *s.platform.Config().AnnouncementSettings.UserNoticesEnabled {
-		s.platform.Go(func() {
-			appInstance := New(ServerConnector(s.Channels()))
-			if err := appInstance.UpdateProductNotices(); err != nil {
-				mlog.Warn("Failed to perform initial product notices fetch", mlog.Err(err))
-			}
-		})
-	}
-
 	if s.skipPostInit {
 		return s, nil
 	}
@@ -510,20 +499,6 @@ func (s *Server) runJobs() {
 		runDNDStatusExpireJob(appInstance)
 		runPostReminderJob(appInstance)
 		runScheduledPostJob(appInstance)
-	})
-	s.Go(func() {
-		runSecurityJob(s)
-	})
-	s.Go(func() {
-		firstRun, appErr := s.getFirstServerRunTimestamp()
-		if appErr != nil {
-			mlog.Warn("Fetching time of first server run failed. Setting to 'now'.")
-			if err := s.ensureFirstServerRunTimestamp(); err != nil {
-				mlog.Error("Failed to set first server run timestamp to current time", mlog.Err(err))
-			}
-			firstRun = utils.MillisFromTime(time.Now())
-		}
-		s.telemetryService.RunTelemetryJob(firstRun)
 	})
 	s.Go(func() {
 		runSessionCleanupJob(s)
@@ -1145,13 +1120,6 @@ func (s *Server) checkPushNotificationServerURL() {
 	}
 }
 
-func runSecurityJob(s *Server) {
-	doSecurity(s)
-	model.CreateRecurringTask("Security", func() {
-		doSecurity(s)
-	}, time.Hour*4)
-}
-
 func runTokenCleanupJob(s *Server) {
 	doTokenCleanup(s)
 	model.CreateRecurringTask("Token Cleanup", func() {
@@ -1212,10 +1180,6 @@ func doReportUsageToAWSMeteringService(s *Server) {
 	if err := awsMeter.ReportUserCategoryUsage(reports); err != nil {
 		mlog.Error("Failed to report usage to AWS Metering Service", mlog.Err(err))
 	}
-}
-
-func doSecurity(s *Server) {
-	s.DoSecurityUpdateCheck()
 }
 
 // Reports activated user count to the CWS every 24 hours
@@ -1492,12 +1456,6 @@ func (s *Server) initJobs() {
 		model.JobTypeExpiryNotify,
 		expirynotify.MakeWorker(s.Jobs, New(ServerConnector(s.Channels())).NotifySessionsExpired),
 		expirynotify.MakeScheduler(s.Jobs),
-	)
-
-	s.Jobs.RegisterJobType(
-		model.JobTypeProductNotices,
-		product_notices.MakeWorker(s.Jobs, New(ServerConnector(s.Channels()))),
-		product_notices.MakeScheduler(s.Jobs),
 	)
 
 	s.Jobs.RegisterJobType(

@@ -493,51 +493,15 @@ func TestConfigDefaultServiceSettingsExperimentalGroupUnreadChannels(t *testing.
 }
 
 func TestConfigDefaultNPSPluginState(t *testing.T) {
-	t.Run("should enable NPS plugin by default", func(t *testing.T) {
-		c1 := Config{}
-		c1.SetDefaults()
-
-		assert.True(t, c1.PluginSettings.PluginStates["com.mattermost.nps"].Enable)
-	})
-
-	t.Run("should enable NPS plugin if diagnostics are enabled", func(t *testing.T) {
+	t.Run("should not enable NPS plugin by default", func(t *testing.T) {
 		c1 := Config{
 			LogSettings: LogSettings{
 				EnableDiagnostics: NewPointer(true),
 			},
 		}
-
 		c1.SetDefaults()
 
-		assert.True(t, c1.PluginSettings.PluginStates["com.mattermost.nps"].Enable)
-	})
-
-	t.Run("should not enable NPS plugin if diagnostics are disabled", func(t *testing.T) {
-		c1 := Config{
-			LogSettings: LogSettings{
-				EnableDiagnostics: NewPointer(false),
-			},
-		}
-
-		c1.SetDefaults()
-
-		assert.False(t, c1.PluginSettings.PluginStates["com.mattermost.nps"].Enable)
-	})
-
-	t.Run("should not re-enable NPS plugin after it has been disabled", func(t *testing.T) {
-		c1 := Config{
-			PluginSettings: PluginSettings{
-				PluginStates: map[string]*PluginState{
-					"com.mattermost.nps": {
-						Enable: false,
-					},
-				},
-			},
-		}
-
-		c1.SetDefaults()
-
-		assert.False(t, c1.PluginSettings.PluginStates["com.mattermost.nps"].Enable)
+		assert.Nil(t, c1.PluginSettings.PluginStates["com.mattermost.nps"])
 	})
 }
 

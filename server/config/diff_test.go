@@ -773,8 +773,8 @@ func TestDiff(t *testing.T) {
 			defaultConfigGen(),
 			func() *model.Config {
 				cfg := defaultConfigGen()
-				cfg.PluginSettings.PluginStates["com.mattermost.nps"] = &model.PluginState{
-					Enable: !cfg.PluginSettings.PluginStates["com.mattermost.nps"].Enable,
+				cfg.PluginSettings.PluginStates["com.mattermost.calls"] = &model.PluginState{
+					Enable: !cfg.PluginSettings.PluginStates["com.mattermost.calls"].Enable,
 				}
 				return cfg
 			}(),
@@ -783,11 +783,8 @@ func TestDiff(t *testing.T) {
 					Path:    "PluginSettings.PluginStates",
 					BaseVal: defaultConfigGen().PluginSettings.PluginStates,
 					ActualVal: map[string]*model.PluginState{
-						"com.mattermost.nps": {
-							Enable: !defaultConfigGen().PluginSettings.PluginStates["com.mattermost.nps"].Enable,
-						},
 						"com.mattermost.calls": {
-							Enable: true,
+							Enable: !defaultConfigGen().PluginSettings.PluginStates["com.mattermost.calls"].Enable,
 						},
 						"mattermost-ai": {
 							Enable: true,
@@ -815,9 +812,6 @@ func TestDiff(t *testing.T) {
 					Path:    "PluginSettings.PluginStates",
 					BaseVal: defaultConfigGen().PluginSettings.PluginStates,
 					ActualVal: map[string]*model.PluginState{
-						"com.mattermost.nps": {
-							Enable: defaultConfigGen().PluginSettings.PluginStates["com.mattermost.nps"].Enable,
-						},
 						"com.mattermost.newplugin": {
 							Enable: true,
 						},
@@ -840,7 +834,7 @@ func TestDiff(t *testing.T) {
 			defaultConfigGen(),
 			func() *model.Config {
 				cfg := defaultConfigGen()
-				delete(cfg.PluginSettings.PluginStates, "com.mattermost.nps")
+				delete(cfg.PluginSettings.PluginStates, "com.mattermost.calls")
 				return cfg
 			}(),
 			ConfigDiffs{
@@ -848,9 +842,6 @@ func TestDiff(t *testing.T) {
 					Path:    "PluginSettings.PluginStates",
 					BaseVal: defaultConfigGen().PluginSettings.PluginStates,
 					ActualVal: map[string]*model.PluginState{
-						"com.mattermost.calls": {
-							Enable: true,
-						},
 						"mattermost-ai": {
 							Enable: true,
 						},

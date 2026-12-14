@@ -57,7 +57,6 @@ type Channels struct {
 	cachedUserCount   int64
 	cachedDBMSVersion string
 	// previously fetched notices
-	cachedNotices model.ProductNotices
 
 	AccountMigration einterfaces.AccountMigrationInterface
 	Compliance       einterfaces.ComplianceInterface
