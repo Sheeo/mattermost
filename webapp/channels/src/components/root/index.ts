@@ -54,11 +54,7 @@ function mapStateToProps(state: GlobalState) {
     return {
         theme: getTheme(state),
         isConfigLoaded,
-        telemetryEnabled: config.DiagnosticsEnabled === 'true',
         noAccounts: config.NoAccounts === 'true',
-        telemetryId: config.DiagnosticId,
-        serviceEnvironment: config.ServiceEnvironment,
-        siteURL: config.SiteURL,
         iosDownloadLink: config.IosAppDownloadLink,
         androidDownloadLink: config.AndroidAppDownloadLink,
         appDownloadLink: config.AppDownloadLink,
