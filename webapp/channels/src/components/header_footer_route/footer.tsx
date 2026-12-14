@@ -10,6 +10,8 @@ import {getConfig} from 'mattermost-redux/selectors/entities/general';
 import './footer.scss';
 import ExternalLink from 'components/external_link';
 
+import {SOURCE_CODE_URL} from 'utils/constants';
+
 const Footer = () => {
     const {formatMessage} = useIntl();
 
@@ -68,6 +70,14 @@ const Footer = () => {
                     {formatMessage({id: 'web.footer.help', defaultMessage: 'Help'})}
                 </ExternalLink>
             )}
+            <ExternalLink
+                key='footer-link-source-code'
+                className='footer-link'
+                href={SOURCE_CODE_URL}
+                location='footer'
+            >
+                {formatMessage({id: 'web.footer.sourceCode', defaultMessage: 'Source code'})}
+            </ExternalLink>
         </div>
     );
 };

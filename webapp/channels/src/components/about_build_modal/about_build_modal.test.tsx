@@ -8,7 +8,7 @@ import type {ClientConfig} from '@mattermost/types/config';
 import AboutBuildModal from 'components/about_build_modal/about_build_modal';
 
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
-import {AboutLinks} from 'utils/constants';
+import {AboutLinks, SOURCE_CODE_URL} from 'utils/constants';
 
 describe('components/AboutBuildModal', () => {
     const config: Partial<ClientConfig> = {
@@ -61,6 +61,13 @@ describe('components/AboutBuildModal', () => {
         expect(screen.queryByText(/EE Build Hash/)).not.toBeInTheDocument();
 
         expect(screen.getByRole('link', {name: 'server'})).toHaveAttribute('href', 'https://github.com/mattermost/mattermost-server/blob/master/NOTICE.txt');
+    });
+
+    test('should link to the source code', () => {
+        renderAboutBuildModal();
+
+        expect(screen.getByTestId('aboutModalSourceCode')).toHaveTextContent(`Source code: ${SOURCE_CODE_URL}`);
+        expect(screen.getByRole('link', {name: SOURCE_CODE_URL})).toHaveAttribute('href', SOURCE_CODE_URL);
     });
 
     test('should show n/a if this is a dev build', () => {

@@ -11,7 +11,7 @@ import ExternalLink from 'components/external_link';
 import Nbsp from 'components/html_entities/nbsp';
 import MattermostLogo from 'components/widgets/icons/mattermost_logo';
 
-import {AboutLinks} from 'utils/constants';
+import {AboutLinks, SOURCE_CODE_URL} from 'utils/constants';
 
 type SocketStatus = {
     connected: boolean;
@@ -206,6 +206,19 @@ export default class AboutBuildModal extends React.PureComponent<Props, State> {
                                     {'\u00a0' + config.SQLDriverName}
                                 </div>
                                 {serverHostname}
+                                <div data-testid='aboutModalSourceCode'>
+                                    <FormattedMessage
+                                        id='about.sourceCode'
+                                        defaultMessage='Source code:'
+                                    />
+                                    <Nbsp/>
+                                    <ExternalLink
+                                        location='about_build_modal'
+                                        href={SOURCE_CODE_URL}
+                                    >
+                                        {SOURCE_CODE_URL}
+                                    </ExternalLink>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -1113,6 +1113,9 @@ export const DraggingStateTypes = {
     MIXED_CHANNELS: 'mixed_channels',
 };
 
+// Where the source code of this build is published. Shown in the About dialog and on the login page.
+export const SOURCE_CODE_URL = 'https://github.com/Sheeo/mattermost';
+
 export const AboutLinks = {
     TERMS_OF_SERVICE: 'https://mattermost.com/pl/terms-of-use/',
     PRIVACY_POLICY: 'https://mattermost.com/pl/privacy-policy/',
