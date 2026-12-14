@@ -62,6 +62,24 @@ func TestSubmitMetrics(t *testing.T) {
 		require.Equal(t, http.StatusOK, resp.StatusCode)
 	})
 
+	// without metrics infra, valid reports go to the performance log level
+	t.Run("metrics not enabled, valid report", func(t *testing.T) {
+		th := Setup(t)
+		defer th.TearDown()
+
+		resp, err := th.Client.SubmitClientMetrics(th.Context.Context(), &model.PerformanceReport{
+			Version: "0.1",
+			Start:   float64(time.Now().Add(-1 * time.Minute).UnixMilli()),
+			End:     float64(time.Now().UnixMilli()),
+			Histograms: []*model.MetricSample{
+				{Metric: model.ClientChannelSwitchDuration, Value: 123, Timestamp: float64(time.Now().UnixMilli()), Labels: map[string]string{"fresh": "true"}},
+			},
+		})
+
+		require.NoError(t, err)
+		require.Equal(t, http.StatusOK, resp.StatusCode)
+	})
+
 	t.Run("metrics enabled but invalid version", func(t *testing.T) {
 		metricsMock := setupMetricsMock()
 

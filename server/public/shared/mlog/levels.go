@@ -50,6 +50,9 @@ var (
 	LvlSharedChannelServiceWarn             = Level{ID: 202, Name: "SharedChannelServiceWarn"}
 	LvlSharedChannelServiceMessagesInbound  = Level{ID: 203, Name: "SharedChannelServiceMsgInbound"}
 	LvlSharedChannelServiceMessagesOutbound = Level{ID: 204, Name: "SharedChannelServiceMsgOutbound"}
+
+	// used for client performance reports and HTTP request timings
+	LvlPerformance = Level{ID: 300, Name: "Performance"}
 )
 
 // Combinations for LogM (log multi).

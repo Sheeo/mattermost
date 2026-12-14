@@ -8,6 +8,7 @@ import (
 	"net/http"
 
 	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/mattermost/mattermost/server/public/shared/mlog"
 )
 
 func (api *API) InitClientPerformanceMetrics() {
@@ -15,8 +16,17 @@ func (api *API) InitClientPerformanceMetrics() {
 }
 
 func submitPerformanceReport(c *Context, w http.ResponseWriter, r *http.Request) {
-	// we return early if server does not have any metrics infra available
-	if c.App.Metrics() == nil || !*c.App.Config().MetricsSettings.EnableClientMetrics {
+	if !*c.App.Config().MetricsSettings.EnableClientMetrics {
+		return
+	}
+
+	// Without metrics infra available, write valid reports to the performance log
+	// level instead. As before, the client gets no error code in this case.
+	if c.App.Metrics() == nil {
+		var report model.PerformanceReport
+		if json.NewDecoder(r.Body).Decode(&report) == nil && report.IsValid() == nil {
+			logPerformanceReport(c, &report)
+		}
 		return
 	}
 
@@ -37,4 +47,23 @@ func submitPerformanceReport(c *Context, w http.ResponseWriter, r *http.Request)
 	}
 
 	ReturnStatusOK(w)
+}
+
+func logPerformanceReport(c *Context, report *model.PerformanceReport) {
+	fields := []mlog.Field{
+		mlog.String("user_id", c.AppContext.Session().UserId),
+		mlog.String("client_id", report.ClientID),
+		mlog.Map("client_labels", report.Labels),
+	}
+	for kind, samples := range map[string][]*model.MetricSample{"counter": report.Counters, "histogram": report.Histograms} {
+		for _, s := range samples {
+			mlog.Log(mlog.LvlPerformance, "Client performance", append(fields,
+				mlog.String("kind", kind),
+				mlog.String("metric", string(s.Metric)),
+				mlog.Float("value", s.Value),
+				mlog.Float("measured_at", s.Timestamp),
+				mlog.Map("labels", s.Labels),
+			)...)
+		}
+	}
 }

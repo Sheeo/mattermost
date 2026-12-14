@@ -174,6 +174,13 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		mlog.Debug("Received HTTP request", responseLogFields...)
 
+		if r.URL.Path != model.APIURLSuffix+"/websocket" {
+			mlog.Log(mlog.LvlPerformance, "HTTP request", append(responseLogFields,
+				mlog.String("handler", h.HandlerName),
+				mlog.Float("duration_ms", float64(time.Since(now).Microseconds())/1000),
+			)...)
+		}
+
 		if !rateLimitExceeded {
 			h.recordMetrics(c, r, now, statusCode)
 		}
