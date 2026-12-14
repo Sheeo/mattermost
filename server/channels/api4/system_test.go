@@ -279,8 +279,7 @@ func TestGenerateSupportPacket(t *testing.T) {
 	})
 
 	t.Run("Server with no License", func(t *testing.T) {
-		_, err := th.SystemAdminClient.RemoveLicenseFile(context.Background())
-		require.NoError(t, err)
+		th.App.Srv().SetLicense(nil)
 
 		_, _, resp, err := th.SystemAdminClient.GenerateSupportPacket(context.Background())
 		require.Error(t, err)

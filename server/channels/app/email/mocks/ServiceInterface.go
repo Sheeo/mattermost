@@ -177,24 +177,6 @@ func (_m *ServiceInterface) SendChangeUsernameEmail(newUsername string, _a1 stri
 	return r0
 }
 
-// SendCloudWelcomeEmail provides a mock function with given fields: userEmail, locale, teamInviteID, workSpaceName, dns, siteURL
-func (_m *ServiceInterface) SendCloudWelcomeEmail(userEmail string, locale string, teamInviteID string, workSpaceName string, dns string, siteURL string) error {
-	ret := _m.Called(userEmail, locale, teamInviteID, workSpaceName, dns, siteURL)
-
-	if len(ret) == 0 {
-		panic("no return value specified for SendCloudWelcomeEmail")
-	}
-
-	var r0 error
-	if rf, ok := ret.Get(0).(func(string, string, string, string, string, string) error); ok {
-		r0 = rf(userEmail, locale, teamInviteID, workSpaceName, dns, siteURL)
-	} else {
-		r0 = ret.Error(0)
-	}
-
-	return r0
-}
-
 // SendDeactivateAccountEmail provides a mock function with given fields: _a0, locale, siteURL
 func (_m *ServiceInterface) SendDeactivateAccountEmail(_a0 string, locale string, siteURL string) error {
 	ret := _m.Called(_a0, locale, siteURL)
@@ -333,24 +315,6 @@ func (_m *ServiceInterface) SendInviteEmailsToTeamAndChannels(team *model.Team, 
 	return r0, r1
 }
 
-// SendLicenseUpForRenewalEmail provides a mock function with given fields: _a0, name, locale, siteURL, ctaTitle, ctaLink, ctaText, daysToExpiration
-func (_m *ServiceInterface) SendLicenseUpForRenewalEmail(_a0 string, name string, locale string, siteURL string, ctaTitle string, ctaLink string, ctaText string, daysToExpiration int) error {
-	ret := _m.Called(_a0, name, locale, siteURL, ctaTitle, ctaLink, ctaText, daysToExpiration)
-
-	if len(ret) == 0 {
-		panic("no return value specified for SendLicenseUpForRenewalEmail")
-	}
-
-	var r0 error
-	if rf, ok := ret.Get(0).(func(string, string, string, string, string, string, string, int) error); ok {
-		r0 = rf(_a0, name, locale, siteURL, ctaTitle, ctaLink, ctaText, daysToExpiration)
-	} else {
-		r0 = ret.Error(0)
-	}
-
-	return r0
-}
-
 // SendMailWithEmbeddedFiles provides a mock function with given fields: to, subject, htmlBody, embeddedFiles, messageID, inReplyTo, references, category
 func (_m *ServiceInterface) SendMailWithEmbeddedFiles(to string, subject string, htmlBody string, embeddedFiles map[string]io.Reader, messageID string, inReplyTo string, references string, category string) error {
 	ret := _m.Called(to, subject, htmlBody, embeddedFiles, messageID, inReplyTo, references, category)
@@ -449,24 +413,6 @@ func (_m *ServiceInterface) SendPasswordResetEmail(_a0 string, token *model.Toke
 	}
 
 	return r0, r1
-}
-
-// SendRemoveExpiredLicenseEmail provides a mock function with given fields: ctaText, ctaLink, _a2, locale, siteURL
-func (_m *ServiceInterface) SendRemoveExpiredLicenseEmail(ctaText string, ctaLink string, _a2 string, locale string, siteURL string) error {
-	ret := _m.Called(ctaText, ctaLink, _a2, locale, siteURL)
-
-	if len(ret) == 0 {
-		panic("no return value specified for SendRemoveExpiredLicenseEmail")
-	}
-
-	var r0 error
-	if rf, ok := ret.Get(0).(func(string, string, string, string, string) error); ok {
-		r0 = rf(ctaText, ctaLink, _a2, locale, siteURL)
-	} else {
-		r0 = ret.Error(0)
-	}
-
-	return r0
 }
 
 // SendSignInChangeEmail provides a mock function with given fields: _a0, method, locale, siteURL

@@ -2381,6 +2381,10 @@
     "translation": "Failed to compute monthly active users."
   },
   {
+    "id": "api.license.not_supported.app_error",
+    "translation": "This server does not support licenses."
+  },
+  {
     "id": "api.license.remove_expired_license.failed.error",
     "translation": "Failed to send the disable license email successfully."
   },
