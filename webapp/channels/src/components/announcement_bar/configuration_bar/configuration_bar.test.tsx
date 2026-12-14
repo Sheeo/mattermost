@@ -5,117 +5,42 @@ import React from 'react';
 
 import ConfigurationBar from 'components/announcement_bar/configuration_bar/configuration_bar';
 
-import {shallowWithIntl} from 'tests/helpers/intl-test-helper';
+import {renderWithContext, screen} from 'tests/react_testing_utils';
 
 describe('components/ConfigurationBar', () => {
-    const millisPerDay = 24 * 60 * 60 * 1000;
-
     const baseProps = {
-        isLoggedIn: true,
         canViewSystemErrors: true,
-        license: {
-            Id: '1234',
-            IsLicensed: 'true',
-            ExpiresAt: Date.now() + millisPerDay,
-            ShortSkuName: 'skuShortName',
-        },
         config: {
-            SendEmailNotifications: 'false',
+            SendEmailNotifications: 'true',
+            SiteURL: 'http://localhost:8065',
         },
-        dismissedExpiringLicense: false,
-        dismissedExpiredLicense: false,
-        siteURL: '',
-        totalUsers: 100,
-        actions: {
-            dismissNotice: jest.fn(),
-            savePreferences: jest.fn(),
-        },
-        currentUserId: 'user-id',
+        siteURL: 'http://localhost:8065',
     };
 
-    test('should match snapshot, expired, in grace period', () => {
-        const props = {...baseProps, license: {Id: '1234', IsLicensed: 'true', ExpiresAt: Date.now() - millisPerDay, SkuShortName: 'enterprise'}};
-        const wrapper = shallowWithIntl(
-            <ConfigurationBar {...props}/>,
-        );
+    test('should show nothing when configured', () => {
+        const {container} = renderWithContext(<ConfigurationBar {...baseProps}/>);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toBeEmptyDOMElement();
     });
 
-    test('should match snapshot, expired', () => {
-        const props = {...baseProps, license: {Id: '1234', IsLicensed: 'true', ExpiresAt: Date.now() - (11 * millisPerDay), SkuShortName: 'enterprise'}};
-        const wrapper = shallowWithIntl(
-            <ConfigurationBar {...props}/>,
-        );
+    test('should show the preview mode banner when email is not configured', () => {
+        const props = {...baseProps, config: {...baseProps.config, SendEmailNotifications: 'false', EnablePreviewModeBanner: 'true'}};
+        renderWithContext(<ConfigurationBar {...props}/>);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(screen.getByText('Preview Mode: Email notifications have not been configured')).toBeInTheDocument();
     });
 
-    test('should match snapshot, expired, regular user', () => {
-        const props = {...baseProps, canViewSystemErrors: false, license: {Id: '1234', IsLicensed: 'true', ExpiresAt: Date.now() - (11 * millisPerDay), SkuShortName: 'enterprise'}};
-        const wrapper = shallowWithIntl(
-            <ConfigurationBar {...props}/>,
-        );
+    test('should ask admins to configure the site URL', () => {
+        const props = {...baseProps, config: {...baseProps.config, SiteURL: ''}};
+        renderWithContext(<ConfigurationBar {...props}/>);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(screen.getByText('site URL')).toBeInTheDocument();
     });
 
-    test('should match snapshot, expired, cloud license, show nothing', () => {
-        const props = {...baseProps, canViewSystemErrors: false, license: {Id: '1234', IsLicensed: 'true', Cloud: 'true', ExpiresAt: Date.now() - (11 * millisPerDay)}};
-        const wrapper = shallowWithIntl(
-            <ConfigurationBar {...props}/>,
-        );
+    test('should not ask regular users to configure the site URL', () => {
+        const props = {...baseProps, canViewSystemErrors: false, config: {...baseProps.config, SiteURL: ''}};
+        const {container} = renderWithContext(<ConfigurationBar {...props}/>);
 
-        expect(wrapper).toMatchSnapshot();
-    });
-
-    test('should match snapshot, expiring, cloud license, show nothing', () => {
-        const props = {...baseProps, canViewSystemErrors: false, license: {Id: '1234', IsLicensed: 'true', Cloud: 'true', ExpiresAt: Date.now()}};
-        const wrapper = shallowWithIntl(
-            <ConfigurationBar {...props}/>,
-        );
-
-        expect(wrapper).toMatchSnapshot();
-    });
-
-    test('should match snapshot, show nothing', () => {
-        const props = {...baseProps, license: {Id: '1234', IsLicensed: 'true', ExpiresAt: Date.now() + (61 * millisPerDay)}};
-        const wrapper = shallowWithIntl(
-            <ConfigurationBar {...props}/>,
-        );
-
-        expect(wrapper).toMatchSnapshot();
-    });
-
-    test('should match snapshot, expiring, trial license, mobile viewport', () => {
-        Object.defineProperty(window, 'innerWidth', {
-            writable: true,
-            configurable: true,
-            value: 150,
-        });
-
-        window.dispatchEvent(new Event('500'));
-        const props = {...baseProps, canViewSystemErrors: true, license: {Id: '1234', IsLicensed: 'true', IsTrial: 'true', ExpiresAt: Date.now() + 1}};
-        const wrapper = shallowWithIntl(
-            <ConfigurationBar {...props}/>,
-        );
-
-        expect(wrapper).toMatchSnapshot();
-    });
-
-    test('should match snapshot, expiring, trial license', () => {
-        Object.defineProperty(window, 'innerWidth', {
-            writable: true,
-            configurable: true,
-            value: 1000,
-        });
-
-        window.dispatchEvent(new Event('500'));
-        const props = {...baseProps, canViewSystemErrors: true, license: {Id: '1234', IsLicensed: 'true', IsTrial: 'true', ExpiresAt: Date.now() + 1}};
-        const wrapper = shallowWithIntl(
-            <ConfigurationBar {...props}/>,
-        );
-
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toBeEmptyDOMElement();
     });
 });

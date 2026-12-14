@@ -5,7 +5,6 @@ import classNames from 'classnames';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
-import type {CloudUsage, Limits} from '@mattermost/types/cloud';
 import type {Post} from '@mattermost/types/posts';
 import type {UserProfile} from '@mattermost/types/users';
 
@@ -13,7 +12,6 @@ import * as PostListUtils from 'mattermost-redux/utils/post_list';
 
 import type {emitShortcutReactToLastPostFrom} from 'actions/post_actions';
 
-import CenterMessageLock from 'components/center_message_lock';
 import PostComponent from 'components/post';
 import ChannelIntroMessage from 'components/post_view/channel_intro_message/';
 import CombinedUserActivityPost from 'components/post_view/combined_user_activity_post';
@@ -52,11 +50,6 @@ export type PostListRowProps = {
     loadingNewerPosts: boolean;
     loadingOlderPosts: boolean;
 
-    usage: CloudUsage;
-    limits: Limits;
-    limitsLoaded: boolean;
-    exceededLimitChannelId?: string;
-    firstInaccessiblePostTime?: number;
     channelId: string;
 
     newMessagesSeparatorActions: NewMessagesSeparatorActionComponent[];
@@ -119,15 +112,6 @@ export default class PostListRow extends React.PureComponent<PostListRowProps> {
                     separatorId={listId}
                     newMessagesSeparatorActions={this.props.newMessagesSeparatorActions}
                     channelId={this.props.channelId}
-                />
-            );
-        }
-
-        if (this.props.exceededLimitChannelId) {
-            return (
-                <CenterMessageLock
-                    channelId={this.props.exceededLimitChannelId}
-                    firstInaccessiblePostTime={this.props.firstInaccessiblePostTime}
                 />
             );
         }

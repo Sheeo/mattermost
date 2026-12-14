@@ -24,7 +24,6 @@ import {
     loadImage,
 } from 'utils/utils';
 
-import ArchivedTooltip from './archived_tooltip';
 import FileThumbnail from './file_thumbnail';
 import FilenameOverlay from './filename_overlay';
 
@@ -375,7 +374,7 @@ export default function FileAttachment(props: Props) {
 
     return (
         <WithTooltip
-            title={<ArchivedTooltip/>}
+            title={formatMessage({id: 'workspace_limits.archived_file.archived', defaultMessage: 'This file is archived'})}
             disabled={!fileInfo.archived}
         >
             <div

@@ -1,6 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import {useEffect} from 'react';
+
 import {notifyMe} from 'actions/notification_actions';
 import {openModal} from 'actions/views/modals';
 import {closeRightHandSide, selectPostById} from 'actions/views/rhs';
@@ -11,7 +13,6 @@ import ChannelInviteModal from 'components/channel_invite_modal';
 import ChannelMembersModal from 'components/channel_members_modal';
 import {useNotifyAdmin} from 'components/notify_admin_cta/notify_admin_cta';
 import PostMessagePreview from 'components/post_view/post_message_preview';
-import StartTrialFormModal from 'components/start_trial_form_modal';
 import ThreadViewer from 'components/threading/thread_viewer';
 import Timestamp from 'components/timestamp';
 import UserSettingsModal from 'components/user_settings/modal';
@@ -30,11 +31,16 @@ import {imageURLForUser} from 'utils/utils';
 import {openInteractiveDialog} from './interactive_dialog'; // This import has intentional side effects. Do not remove without research.
 import Textbox from './textbox';
 
-// Note: We can't directly use the hook here, but we can create a function that opens the external pricing page
-// For plugins, we'll always try to open the external page and let the browser handle if it's blocked
-const openPricingModalForPlugins = () => {
-    (window as any).open('https://mattermost.com/pricing', '_blank', 'noopener,noreferrer');
-};
+// Trials and purchases have been removed. Plugins (e.g. Playbooks, Boards, Calls) still reference these, so keep
+// harmless stand-ins: the pricing link does nothing and the trial modal closes itself as soon as it is opened.
+const openPricingModalForPlugins = () => {};
+function StartTrialFormModal(props: {onExited?: () => void}) {
+    const {onExited} = props;
+    useEffect(() => {
+        onExited?.();
+    }, [onExited]);
+    return null;
+}
 
 interface WindowWithLibraries {
     React: typeof import('react');
@@ -138,8 +144,6 @@ window.WebappUtils = {
     }),
 };
 
-// For plugins, we provide a simple function that always tries to open the external pricing page
-// This won't respect air-gapped status, but plugins shouldn't be calling this in air-gapped environments
 window.openPricingModal = openPricingModalForPlugins;
 
 // Components exposed on window FOR INTERNAL PLUGIN USE ONLY. These components may have breaking changes in the future

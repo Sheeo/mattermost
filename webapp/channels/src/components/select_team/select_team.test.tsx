@@ -4,7 +4,6 @@
 import {shallow} from 'enzyme';
 import React from 'react';
 
-import type {CloudUsage} from '@mattermost/types/cloud';
 import type {Team} from '@mattermost/types/teams';
 
 import {emitUserLoggedOutEvent} from 'actions/global_actions';
@@ -40,13 +39,6 @@ describe('components/select_team/SelectTeam', () => {
             addUserToTeam: jest.fn().mockResolvedValue({data: true}),
         },
         totalTeamsCount: 15,
-        isCloud: false,
-        isFreeTrial: false,
-        usageDeltas: {
-            teams: {
-                active: Number.MAX_VALUE,
-            },
-        } as CloudUsage,
     };
 
     test('should match snapshot', () => {
@@ -125,25 +117,6 @@ describe('components/select_team/SelectTeam', () => {
         wrapper.setState({error: {message: 'error message'}});
         wrapper.instance().clearError({preventDefault: jest.fn()} as any);
         expect(wrapper.state('error')).toBeNull();
-    });
-
-    test('should match snapshot, on create team restricted', () => {
-        const props = {
-            ...baseProps,
-            isCloud: true,
-            isFreeTrial: false,
-            usageDeltas: {
-                teams: {
-                    active: 0,
-                },
-            } as CloudUsage,
-        };
-
-        const wrapper = shallow<SelectTeam>(
-            <SelectTeam {...props}/>,
-        );
-
-        expect(wrapper).toMatchSnapshot();
     });
 
     test('should filter out group-constrained teams from joinable teams list', () => {

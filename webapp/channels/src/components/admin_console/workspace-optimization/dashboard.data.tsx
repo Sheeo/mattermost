@@ -18,10 +18,6 @@ import type {GlobalState} from '@mattermost/types/store';
 
 import {getLicense, getServerVersion} from 'mattermost-redux/selectors/entities/general';
 
-import useOpenSalesLink from 'components/common/hooks/useOpenSalesLink';
-
-import {ConsolePages} from 'utils/constants';
-
 import {ItemStatus} from './dashboard.type';
 import type {DataModel, Options} from './dashboard.type';
 import {runAccessChecks} from './dashboard_checks/access';
@@ -140,7 +136,9 @@ const getPerformanceData = async (
         id: 'admin.reporting.workspace_optimization.performance.description',
         defaultMessage: 'Your server would benefit from some performance tweaks.',
     }),
-    hide: options.isCloud,
+
+    // The search check recommends Elasticsearch, which needs an Enterprise licence.
+    hide: options.isCloud || !options.isEnterpriseLicense,
     descriptionOk: formatMessage({
         id: 'admin.reporting.workspace_optimization.performance.descriptionOk',
         defaultMessage: 'Your search performance suits your workspace usage!',
@@ -169,6 +167,9 @@ const getDataPrivacyData = async (
         id: 'admin.reporting.workspace_optimization.data_privacy.description',
         defaultMessage: 'Get better insight and control over your data.',
     }),
+
+    // The data retention check needs an Enterprise licence.
+    hide: !options.isEnterpriseLicense,
     descriptionOk: formatMessage({
         id: 'admin.reporting.workspace_optimization.data_privacy.descriptionOk',
         defaultMessage: 'You\'ve enabled data retention and compliance features!',
@@ -197,6 +198,9 @@ const getEaseOfManagementData = async (
         id: 'admin.reporting.workspace_optimization.ease_of_management.description',
         defaultMessage: 'Make it easier to manage your Mattermost workspace.',
     }),
+
+    // The AD/LDAP check needs a licence.
+    hide: !options.isLicensed || options.isStarterLicense,
     descriptionOk: formatMessage({
         id: 'admin.reporting.workspace_optimization.ease_of_management.descriptionOk',
         defaultMessage: 'Your user authentication setup is appropriate based on your current usage!',
@@ -219,38 +223,28 @@ const useMetricsData = (
     const [data, setData] = useState<DataModel | undefined>(undefined);
 
     const {formatMessage} = useIntl();
-    const prevTrialLicense = useSelector((state: GlobalState) => state.entities.admin.prevTrialLicense);
     const license = useSelector(getLicense);
 
     // get the currently installed server version
     const installedVersion = useSelector((state: GlobalState) => getServerVersion(state));
     const analytics = useSelector((state: GlobalState) => state.entities.admin.analytics) as unknown as Options['analytics'];
 
-    const canStartTrial = license?.IsLicensed !== 'true' && prevTrialLicense?.IsLicensed !== 'true';
     const daysUntilExpiration = daysToLicenseExpire(license) || -1;
 
     const isLicensed = license?.IsLicensed === 'true' && daysUntilExpiration >= 0;
 
     const isCloud = license?.Cloud === 'true';
-    const isEnterprise = isEnterpriseLicense(license);
+    const isEnterprise = isLicensed && isEnterpriseLicense(license);
     const isStarterLicense = getIsStarterLicense(license);
-
-    const [, contactSalesLink] = useOpenSalesLink();
-
-    const trialOrEnterpriseCtaConfig = useMemo(() => ({
-        configUrl: canStartTrial ? ConsolePages.LICENSE : contactSalesLink,
-        configText: canStartTrial ? formatMessage({id: 'admin.reporting.workspace_optimization.cta.startTrial', defaultMessage: 'Start trial'}) : formatMessage({id: 'admin.reporting.workspace_optimization.cta.upgradeLicense', defaultMessage: 'Contact sales'}),
-    }), [canStartTrial, contactSalesLink, formatMessage]);
 
     const options: Options = useMemo(() => ({
         isLicensed,
         isEnterpriseLicense: isEnterprise,
-        trialOrEnterpriseCtaConfig,
         isStarterLicense,
         isCloud,
         analytics,
         installedVersion,
-    }), [isLicensed, isEnterprise, trialOrEnterpriseCtaConfig, isStarterLicense, isCloud, analytics, installedVersion]);
+    }), [isLicensed, isEnterprise, isStarterLicense, isCloud, analytics, installedVersion]);
 
     useEffect(() => {
         setLoading(true);

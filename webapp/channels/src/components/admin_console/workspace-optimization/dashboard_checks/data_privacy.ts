@@ -49,10 +49,8 @@ const dataRetentionCheck = async (
             id: 'admin.reporting.workspace_optimization.data_privacy.retention.description',
             defaultMessage: 'Organizations in highly regulated industries require more control and insight with their data. We recommend enabling Data Retention and Compliance features.',
         }),
-        ...(options.isLicensed && options.isEnterpriseLicense ? {
-            configUrl: ConsolePages.DATA_RETENTION,
-            configText: formatMessage({id: 'admin.reporting.workspace_optimization.data_privacy.retention.cta', defaultMessage: 'Try data retention'}),
-        } : options.trialOrEnterpriseCtaConfig),
+        configUrl: ConsolePages.DATA_RETENTION,
+        configText: formatMessage({id: 'admin.reporting.workspace_optimization.data_privacy.retention.cta', defaultMessage: 'Try data retention'}),
         infoUrl: DocLinks.DATA_RETENTION_POLICY,
         infoText: formatMessage({id: 'admin.reporting.workspace_optimization.cta.learnMore', defaultMessage: 'Learn more'}),
         telemetryAction: 'data-retention',

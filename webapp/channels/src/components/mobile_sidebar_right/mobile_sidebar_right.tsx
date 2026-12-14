@@ -5,8 +5,6 @@ import classNames from 'classnames';
 import React, {memo} from 'react';
 import {CSSTransition} from 'react-transition-group';
 
-import useGetUsageDeltas from 'components/common/hooks/useGetUsageDeltas';
-
 import MobileRightDrawerItems from './mobile_sidebar_right_items';
 
 import type {PropsFromRedux} from './index';
@@ -20,8 +18,6 @@ const MobileRightDrawer = ({
     isOpen,
     currentUser,
 }: Props) => {
-    const usageDeltas = useGetUsageDeltas();
-
     if (!currentUser) {
         return null;
     }
@@ -40,9 +36,7 @@ const MobileRightDrawer = ({
                     unmountOnExit={true}
                     timeout={TRANSITION_TIMEOUT}
                 >
-                    <MobileRightDrawerItems
-                        usageDeltaTeams={usageDeltas.teams.active}
-                    />
+                    <MobileRightDrawerItems/>
                 </CSSTransition>
             </div>
         </div>

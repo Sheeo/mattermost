@@ -221,36 +221,6 @@ exports[`components/AdminSidebar should match snapshot 1`] = `
           className="nav nav-pills nav-stacked"
         >
           <AdminSidebarCategory
-            definitionKey="about"
-            icon={
-              <InformationOutlineIcon
-                color="currentColor"
-                size={16}
-              />
-            }
-            key="about"
-            parentLink="/admin_console"
-            sectionClass=""
-            title={
-              <Memo(MemoizedFormattedMessage)
-                defaultMessage="About"
-                id="admin.sidebar.about"
-              />
-            }
-          >
-            <AdminSidebarSection
-              definitionKey="about.license"
-              key="about.license"
-              name="about/license"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Edition and License"
-                  id="admin.sidebar.license"
-                />
-              }
-            />
-          </AdminSidebarCategory>
-          <AdminSidebarCategory
             definitionKey="reporting"
             icon={
               <ChartBarIcon
@@ -926,88 +896,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
           className="nav nav-pills nav-stacked"
         >
           <AdminSidebarCategory
-            definitionKey="about"
-            icon={
-              <InformationOutlineIcon
-                color="currentColor"
-                size={16}
-              />
-            }
-            key="about"
-            parentLink="/admin_console"
-            sectionClass=""
-            title={
-              <Memo(MemoizedFormattedMessage)
-                defaultMessage="About"
-                id="admin.sidebar.about"
-              />
-            }
-          >
-            <AdminSidebarSection
-              definitionKey="about.license"
-              key="about.license"
-              name="about/license"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Edition and License"
-                  id="admin.sidebar.license"
-                />
-              }
-            />
-          </AdminSidebarCategory>
-          <AdminSidebarCategory
-            definitionKey="billing"
-            icon={
-              <CreditCardOutlineIcon
-                color="currentColor"
-                size={16}
-              />
-            }
-            key="billing"
-            parentLink="/admin_console"
-            sectionClass=""
-            title={
-              <Memo(MemoizedFormattedMessage)
-                defaultMessage="Billing & Account"
-                id="admin.sidebar.billing"
-              />
-            }
-          >
-            <AdminSidebarSection
-              definitionKey="billing.subscription"
-              key="billing.subscription"
-              name="billing/subscription"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Subscription"
-                  id="admin.sidebar.subscription"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="billing.billing_history"
-              key="billing.billing_history"
-              name="billing/billing_history"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Billing History"
-                  id="admin.sidebar.billing_history"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="billing.company_info"
-              key="billing.company_info"
-              name="billing/company_info"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Company Information"
-                  id="admin.sidebar.company_info"
-                />
-              }
-            />
-          </AdminSidebarCategory>
-          <AdminSidebarCategory
             definitionKey="reporting"
             icon={
               <ChartBarIcon
@@ -1100,30 +988,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
               }
             />
             <AdminSidebarSection
-              definitionKey="user_management.groups_feature_discovery"
-              key="user_management.groups_feature_discovery"
-              name="user_management/groups"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Groups"
-                  id="admin.sidebar.groups"
-                />
-              }
-            />
-            <AdminSidebarSection
               definitionKey="user_management.teams"
               key="user_management.teams"
               name="user_management/teams"
@@ -1156,30 +1020,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 />
               }
             />
-            <AdminSidebarSection
-              definitionKey="user_management.system_roles_feature_discovery"
-              key="user_management.system_roles_feature_discovery"
-              name="user_management/system_roles"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Delegated Granular Administration"
-                  id="admin.sidebar.systemRoles"
-                />
-              }
-            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="system_attributes"
@@ -1207,30 +1047,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="User Attributes"
                   id="admin.sidebar.user_attributes"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="system_attributes.attribute_based_access_control_feature_discovery"
-              key="system_attributes.attribute_based_access_control_feature_discovery"
-              name="system_attributes/attribute_based_access_control"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="advanced"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Attribute-Based Access"
-                  id="admin.sidebar.attributeBasedAccessControl"
                 />
               }
             />
@@ -1449,30 +1265,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
               }
             />
             <AdminSidebarSection
-              definitionKey="site.announcement_banner_feature_discovery"
-              key="site.announcement_banner_feature_discovery"
-              name="site_config/announcement_banner"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="System-wide Notifications"
-                  id="admin.sidebar.announcement"
-                />
-              }
-            />
-            <AdminSidebarSection
               definitionKey="site.emoji"
               key="site.emoji"
               name="site_config/emoji"
@@ -1602,54 +1394,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
               }
             />
             <AdminSidebarSection
-              definitionKey="authentication.ldap_feature_discovery"
-              key="authentication.ldap_feature_discovery"
-              name="authentication/ldap"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="AD/LDAP"
-                  id="admin.sidebar.ldap"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="authentication.saml_feature_discovery"
-              key="authentication.saml_feature_discovery"
-              name="authentication/saml"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="SAML 2.0"
-                  id="admin.sidebar.saml"
-                />
-              }
-            />
-            <AdminSidebarSection
               definitionKey="authentication.oauth"
               key="authentication.oauth"
               name="authentication/oauth"
@@ -1668,30 +1412,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="OpenID Connect"
                   id="admin.sidebar.openid"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="authentication.guest_access_feature_discovery"
-              key="authentication.guest_access_feature_discovery"
-              name="authentication/guest_access"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Guest Access"
-                  id="admin.sidebar.guest_access"
                 />
               }
             />
@@ -1824,54 +1544,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
             }
           >
             <AdminSidebarSection
-              definitionKey="compliance.data_retention_feature_discovery"
-              key="compliance.data_retention_feature_discovery"
-              name="compliance/data_retention"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Data Retention Policy"
-                  id="admin.sidebar.dataRetentionPolicy"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="compliance.compliance_export_feature_discovery"
-              key="compliance.compliance_export_feature_discovery"
-              name="compliance/export"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Compliance Export"
-                  id="admin.sidebar.complianceExport"
-                />
-              }
-            />
-            <AdminSidebarSection
               definitionKey="compliance.audit_logging"
               key="compliance.audit_logging"
               name="compliance/audit_logging"
@@ -1879,30 +1551,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Audit Logging"
                   id="admin.sidebar.audit_logging_experimental"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="compliance.custom_terms_of_service_feature_discovery"
-              key="compliance.custom_terms_of_service_feature_discovery"
-              name="compliance/custom_terms_of_service"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Custom Terms of Service"
-                  id="admin.sidebar.customTermsOfService"
                 />
               }
             />
@@ -2016,88 +1664,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
           className="nav nav-pills nav-stacked"
         >
           <AdminSidebarCategory
-            definitionKey="about"
-            icon={
-              <InformationOutlineIcon
-                color="currentColor"
-                size={16}
-              />
-            }
-            key="about"
-            parentLink="/admin_console"
-            sectionClass=""
-            title={
-              <Memo(MemoizedFormattedMessage)
-                defaultMessage="About"
-                id="admin.sidebar.about"
-              />
-            }
-          >
-            <AdminSidebarSection
-              definitionKey="about.license"
-              key="about.license"
-              name="about/license"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Edition and License"
-                  id="admin.sidebar.license"
-                />
-              }
-            />
-          </AdminSidebarCategory>
-          <AdminSidebarCategory
-            definitionKey="billing"
-            icon={
-              <CreditCardOutlineIcon
-                color="currentColor"
-                size={16}
-              />
-            }
-            key="billing"
-            parentLink="/admin_console"
-            sectionClass=""
-            title={
-              <Memo(MemoizedFormattedMessage)
-                defaultMessage="Billing & Account"
-                id="admin.sidebar.billing"
-              />
-            }
-          >
-            <AdminSidebarSection
-              definitionKey="billing.subscription"
-              key="billing.subscription"
-              name="billing/subscription"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Subscription"
-                  id="admin.sidebar.subscription"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="billing.billing_history"
-              key="billing.billing_history"
-              name="billing/billing_history"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Billing History"
-                  id="admin.sidebar.billing_history"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="billing.company_info"
-              key="billing.company_info"
-              name="billing/company_info"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Company Information"
-                  id="admin.sidebar.company_info"
-                />
-              }
-            />
-          </AdminSidebarCategory>
-          <AdminSidebarCategory
             definitionKey="reporting"
             icon={
               <ChartBarIcon
@@ -2190,30 +1756,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
               }
             />
             <AdminSidebarSection
-              definitionKey="user_management.groups_feature_discovery"
-              key="user_management.groups_feature_discovery"
-              name="user_management/groups"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Groups"
-                  id="admin.sidebar.groups"
-                />
-              }
-            />
-            <AdminSidebarSection
               definitionKey="user_management.teams"
               key="user_management.teams"
               name="user_management/teams"
@@ -2243,30 +1785,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Permissions"
                   id="admin.sidebar.permissions"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="user_management.system_roles_feature_discovery"
-              key="user_management.system_roles_feature_discovery"
-              name="user_management/system_roles"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Delegated Granular Administration"
-                  id="admin.sidebar.systemRoles"
                 />
               }
             />
@@ -2526,30 +2044,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
               }
             />
             <AdminSidebarSection
-              definitionKey="site.announcement_banner_feature_discovery"
-              key="site.announcement_banner_feature_discovery"
-              name="site_config/announcement_banner"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="System-wide Notifications"
-                  id="admin.sidebar.announcement"
-                />
-              }
-            />
-            <AdminSidebarSection
               definitionKey="site.emoji"
               key="site.emoji"
               name="site_config/emoji"
@@ -2679,54 +2173,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
               }
             />
             <AdminSidebarSection
-              definitionKey="authentication.ldap_feature_discovery"
-              key="authentication.ldap_feature_discovery"
-              name="authentication/ldap"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="AD/LDAP"
-                  id="admin.sidebar.ldap"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="authentication.saml_feature_discovery"
-              key="authentication.saml_feature_discovery"
-              name="authentication/saml"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="SAML 2.0"
-                  id="admin.sidebar.saml"
-                />
-              }
-            />
-            <AdminSidebarSection
               definitionKey="authentication.oauth"
               key="authentication.oauth"
               name="authentication/oauth"
@@ -2745,30 +2191,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="OpenID Connect"
                   id="admin.sidebar.openid"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="authentication.guest_access_feature_discovery"
-              key="authentication.guest_access_feature_discovery"
-              name="authentication/guest_access"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Guest Access"
-                  id="admin.sidebar.guest_access"
                 />
               }
             />
@@ -2901,54 +2323,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
             }
           >
             <AdminSidebarSection
-              definitionKey="compliance.data_retention_feature_discovery"
-              key="compliance.data_retention_feature_discovery"
-              name="compliance/data_retention"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Data Retention Policy"
-                  id="admin.sidebar.dataRetentionPolicy"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="compliance.compliance_export_feature_discovery"
-              key="compliance.compliance_export_feature_discovery"
-              name="compliance/export"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Compliance Export"
-                  id="admin.sidebar.complianceExport"
-                />
-              }
-            />
-            <AdminSidebarSection
               definitionKey="compliance.audit_logging"
               key="compliance.audit_logging"
               name="compliance/audit_logging"
@@ -2956,30 +2330,6 @@ exports[`components/AdminSidebar should match snapshot with license with enterpr
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Audit Logging"
                   id="admin.sidebar.audit_logging_experimental"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="compliance.custom_terms_of_service_feature_discovery"
-              key="compliance.custom_terms_of_service_feature_discovery"
-              name="compliance/custom_terms_of_service"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Custom Terms of Service"
-                  id="admin.sidebar.customTermsOfService"
                 />
               }
             />
@@ -3093,36 +2443,6 @@ exports[`components/AdminSidebar should match snapshot with license with profess
           className="nav nav-pills nav-stacked"
         >
           <AdminSidebarCategory
-            definitionKey="about"
-            icon={
-              <InformationOutlineIcon
-                color="currentColor"
-                size={16}
-              />
-            }
-            key="about"
-            parentLink="/admin_console"
-            sectionClass=""
-            title={
-              <Memo(MemoizedFormattedMessage)
-                defaultMessage="About"
-                id="admin.sidebar.about"
-              />
-            }
-          >
-            <AdminSidebarSection
-              definitionKey="about.license"
-              key="about.license"
-              name="about/license"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Edition and License"
-                  id="admin.sidebar.license"
-                />
-              }
-            />
-          </AdminSidebarCategory>
-          <AdminSidebarCategory
             definitionKey="reporting"
             icon={
               <ChartBarIcon
@@ -3215,30 +2535,6 @@ exports[`components/AdminSidebar should match snapshot with license with profess
               }
             />
             <AdminSidebarSection
-              definitionKey="user_management.groups_feature_discovery"
-              key="user_management.groups_feature_discovery"
-              name="user_management/groups"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Groups"
-                  id="admin.sidebar.groups"
-                />
-              }
-            />
-            <AdminSidebarSection
               definitionKey="user_management.teams"
               key="user_management.teams"
               name="user_management/teams"
@@ -3268,30 +2564,6 @@ exports[`components/AdminSidebar should match snapshot with license with profess
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Permissions"
                   id="admin.sidebar.permissions"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="user_management.system_roles_feature_discovery"
-              key="user_management.system_roles_feature_discovery"
-              name="user_management/system_roles"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Delegated Granular Administration"
-                  id="admin.sidebar.systemRoles"
                 />
               }
             />
@@ -3435,30 +2707,6 @@ exports[`components/AdminSidebar should match snapshot with license with profess
                 />
               }
             />
-            <AdminSidebarSection
-              definitionKey="environment.mobile_security_feature_discovery"
-              key="environment.mobile_security_feature_discovery"
-              name="environment/mobile_security_feature_discovery"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Mobile Security"
-                  id="admin.sidebar.mobileSecurity"
-                />
-              }
-            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="site"
@@ -3519,30 +2767,6 @@ exports[`components/AdminSidebar should match snapshot with license with profess
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Notifications"
                   id="admin.sidebar.notifications"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="site.announcement_banner_feature_discovery"
-              key="site.announcement_banner_feature_discovery"
-              name="site_config/announcement_banner"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="System-wide Notifications"
-                  id="admin.sidebar.announcement"
                 />
               }
             />
@@ -3665,54 +2889,6 @@ exports[`components/AdminSidebar should match snapshot with license with profess
               }
             />
             <AdminSidebarSection
-              definitionKey="authentication.ldap_feature_discovery"
-              key="authentication.ldap_feature_discovery"
-              name="authentication/ldap"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="AD/LDAP"
-                  id="admin.sidebar.ldap"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="authentication.saml_feature_discovery"
-              key="authentication.saml_feature_discovery"
-              name="authentication/saml"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="SAML 2.0"
-                  id="admin.sidebar.saml"
-                />
-              }
-            />
-            <AdminSidebarSection
               definitionKey="authentication.oauth"
               key="authentication.oauth"
               name="authentication/oauth"
@@ -3720,54 +2896,6 @@ exports[`components/AdminSidebar should match snapshot with license with profess
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="OAuth 2.0"
                   id="admin.sidebar.oauth"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="authentication.openid_feature_discovery"
-              key="authentication.openid_feature_discovery"
-              name="authentication/openid"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="OpenID Connect"
-                  id="admin.sidebar.openid"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="authentication.guest_access_feature_discovery"
-              key="authentication.guest_access_feature_discovery"
-              name="authentication/guest_access"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Guest Access"
-                  id="admin.sidebar.guest_access"
                 />
               }
             />
@@ -3882,97 +3010,6 @@ exports[`components/AdminSidebar should match snapshot with license with profess
             />
           </AdminSidebarCategory>
           <AdminSidebarCategory
-            definitionKey="compliance"
-            icon={
-              <FormatListBulletedIcon
-                color="currentColor"
-                size={16}
-              />
-            }
-            key="compliance"
-            parentLink="/admin_console"
-            sectionClass=""
-            title={
-              <Memo(MemoizedFormattedMessage)
-                defaultMessage="Compliance"
-                id="admin.sidebar.compliance"
-              />
-            }
-          >
-            <AdminSidebarSection
-              definitionKey="compliance.data_retention_feature_discovery"
-              key="compliance.data_retention_feature_discovery"
-              name="compliance/data_retention"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Data Retention Policy"
-                  id="admin.sidebar.dataRetentionPolicy"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="compliance.compliance_export_feature_discovery"
-              key="compliance.compliance_export_feature_discovery"
-              name="compliance/export"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Compliance Export"
-                  id="admin.sidebar.complianceExport"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="compliance.custom_terms_of_service_feature_discovery"
-              key="compliance.custom_terms_of_service_feature_discovery"
-              name="compliance/custom_terms_of_service"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Custom Terms of Service"
-                  id="admin.sidebar.customTermsOfService"
-                />
-              }
-            />
-          </AdminSidebarCategory>
-          <AdminSidebarCategory
             definitionKey="experimental"
             icon={
               <FlaskOutlineIcon
@@ -4080,36 +3117,6 @@ exports[`components/AdminSidebar should match snapshot with workspace optimizati
         <ul
           className="nav nav-pills nav-stacked"
         >
-          <AdminSidebarCategory
-            definitionKey="about"
-            icon={
-              <InformationOutlineIcon
-                color="currentColor"
-                size={16}
-              />
-            }
-            key="about"
-            parentLink="/admin_console"
-            sectionClass=""
-            title={
-              <Memo(MemoizedFormattedMessage)
-                defaultMessage="About"
-                id="admin.sidebar.about"
-              />
-            }
-          >
-            <AdminSidebarSection
-              definitionKey="about.license"
-              key="about.license"
-              name="about/license"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Edition and License"
-                  id="admin.sidebar.license"
-                />
-              }
-            />
-          </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="reporting"
             icon={
@@ -4841,36 +3848,6 @@ exports[`components/AdminSidebar should match snapshot, not prevent the console 
           className="nav nav-pills nav-stacked"
         >
           <AdminSidebarCategory
-            definitionKey="about"
-            icon={
-              <InformationOutlineIcon
-                color="currentColor"
-                size={16}
-              />
-            }
-            key="about"
-            parentLink="/admin_console"
-            sectionClass=""
-            title={
-              <Memo(MemoizedFormattedMessage)
-                defaultMessage="About"
-                id="admin.sidebar.about"
-              />
-            }
-          >
-            <AdminSidebarSection
-              definitionKey="about.license"
-              key="about.license"
-              name="about/license"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Edition and License"
-                  id="admin.sidebar.license"
-                />
-              }
-            />
-          </AdminSidebarCategory>
-          <AdminSidebarCategory
             definitionKey="reporting"
             icon={
               <ChartBarIcon
@@ -5545,36 +4522,6 @@ exports[`components/AdminSidebar should match snapshot, render plugins without a
         <ul
           className="nav nav-pills nav-stacked"
         >
-          <AdminSidebarCategory
-            definitionKey="about"
-            icon={
-              <InformationOutlineIcon
-                color="currentColor"
-                size={16}
-              />
-            }
-            key="about"
-            parentLink="/admin_console"
-            sectionClass=""
-            title={
-              <Memo(MemoizedFormattedMessage)
-                defaultMessage="About"
-                id="admin.sidebar.about"
-              />
-            }
-          >
-            <AdminSidebarSection
-              definitionKey="about.license"
-              key="about.license"
-              name="about/license"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Edition and License"
-                  id="admin.sidebar.license"
-                />
-              }
-            />
-          </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="reporting"
             icon={
@@ -6251,36 +5198,6 @@ exports[`components/AdminSidebar should match snapshot, with license (with all f
           className="nav nav-pills nav-stacked"
         >
           <AdminSidebarCategory
-            definitionKey="about"
-            icon={
-              <InformationOutlineIcon
-                color="currentColor"
-                size={16}
-              />
-            }
-            key="about"
-            parentLink="/admin_console"
-            sectionClass=""
-            title={
-              <Memo(MemoizedFormattedMessage)
-                defaultMessage="About"
-                id="admin.sidebar.about"
-              />
-            }
-          >
-            <AdminSidebarSection
-              definitionKey="about.license"
-              key="about.license"
-              name="about/license"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Edition and License"
-                  id="admin.sidebar.license"
-                />
-              }
-            />
-          </AdminSidebarCategory>
-          <AdminSidebarCategory
             definitionKey="reporting"
             icon={
               <ChartBarIcon
@@ -6597,30 +5514,6 @@ exports[`components/AdminSidebar should match snapshot, with license (with all f
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Developer"
                   id="admin.sidebar.developer"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="environment.mobile_security_feature_discovery"
-              key="environment.mobile_security_feature_discovery"
-              name="environment/mobile_security_feature_discovery"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Mobile Security"
-                  id="admin.sidebar.mobileSecurity"
                 />
               }
             />
@@ -7153,36 +6046,6 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
           className="nav nav-pills nav-stacked"
         >
           <AdminSidebarCategory
-            definitionKey="about"
-            icon={
-              <InformationOutlineIcon
-                color="currentColor"
-                size={16}
-              />
-            }
-            key="about"
-            parentLink="/admin_console"
-            sectionClass=""
-            title={
-              <Memo(MemoizedFormattedMessage)
-                defaultMessage="About"
-                id="admin.sidebar.about"
-              />
-            }
-          >
-            <AdminSidebarSection
-              definitionKey="about.license"
-              key="about.license"
-              name="about/license"
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Edition and License"
-                  id="admin.sidebar.license"
-                />
-              }
-            />
-          </AdminSidebarCategory>
-          <AdminSidebarCategory
             definitionKey="reporting"
             icon={
               <ChartBarIcon
@@ -7275,30 +6138,6 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
               }
             />
             <AdminSidebarSection
-              definitionKey="user_management.groups_feature_discovery"
-              key="user_management.groups_feature_discovery"
-              name="user_management/groups"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Groups"
-                  id="admin.sidebar.groups"
-                />
-              }
-            />
-            <AdminSidebarSection
               definitionKey="user_management.teams"
               key="user_management.teams"
               name="user_management/teams"
@@ -7328,30 +6167,6 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Permissions"
                   id="admin.sidebar.permissions"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="user_management.system_roles_feature_discovery"
-              key="user_management.system_roles_feature_discovery"
-              name="user_management/system_roles"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Delegated Granular Administration"
-                  id="admin.sidebar.systemRoles"
                 />
               }
             />
@@ -7495,30 +6310,6 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
                 />
               }
             />
-            <AdminSidebarSection
-              definitionKey="environment.mobile_security_feature_discovery"
-              key="environment.mobile_security_feature_discovery"
-              name="environment/mobile_security_feature_discovery"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Mobile Security"
-                  id="admin.sidebar.mobileSecurity"
-                />
-              }
-            />
           </AdminSidebarCategory>
           <AdminSidebarCategory
             definitionKey="site"
@@ -7579,30 +6370,6 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Notifications"
                   id="admin.sidebar.notifications"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="site.announcement_banner_feature_discovery"
-              key="site.announcement_banner_feature_discovery"
-              name="site_config/announcement_banner"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="System-wide Notifications"
-                  id="admin.sidebar.announcement"
                 />
               }
             />
@@ -7725,54 +6492,6 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
               }
             />
             <AdminSidebarSection
-              definitionKey="authentication.ldap_feature_discovery"
-              key="authentication.ldap_feature_discovery"
-              name="authentication/ldap"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="AD/LDAP"
-                  id="admin.sidebar.ldap"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="authentication.saml_feature_discovery"
-              key="authentication.saml_feature_discovery"
-              name="authentication/saml"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="SAML 2.0"
-                  id="admin.sidebar.saml"
-                />
-              }
-            />
-            <AdminSidebarSection
               definitionKey="authentication.oauth"
               key="authentication.oauth"
               name="authentication/oauth"
@@ -7780,54 +6499,6 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="OAuth 2.0"
                   id="admin.sidebar.oauth"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="authentication.openid_feature_discovery"
-              key="authentication.openid_feature_discovery"
-              name="authentication/openid"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="OpenID Connect"
-                  id="admin.sidebar.openid"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="authentication.guest_access_feature_discovery"
-              key="authentication.guest_access_feature_discovery"
-              name="authentication/guest_access"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="professional"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Guest Access"
-                  id="admin.sidebar.guest_access"
                 />
               }
             />
@@ -7937,97 +6608,6 @@ exports[`components/AdminSidebar should match snapshot, with license (without an
                 <Memo(MemoizedFormattedMessage)
                   defaultMessage="Embedding"
                   id="admin.sidebar.embedding"
-                />
-              }
-            />
-          </AdminSidebarCategory>
-          <AdminSidebarCategory
-            definitionKey="compliance"
-            icon={
-              <FormatListBulletedIcon
-                color="currentColor"
-                size={16}
-              />
-            }
-            key="compliance"
-            parentLink="/admin_console"
-            sectionClass=""
-            title={
-              <Memo(MemoizedFormattedMessage)
-                defaultMessage="Compliance"
-                id="admin.sidebar.compliance"
-              />
-            }
-          >
-            <AdminSidebarSection
-              definitionKey="compliance.data_retention_feature_discovery"
-              key="compliance.data_retention_feature_discovery"
-              name="compliance/data_retention"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Data Retention Policy"
-                  id="admin.sidebar.dataRetentionPolicy"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="compliance.compliance_export_feature_discovery"
-              key="compliance.compliance_export_feature_discovery"
-              name="compliance/export"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Compliance Export"
-                  id="admin.sidebar.complianceExport"
-                />
-              }
-            />
-            <AdminSidebarSection
-              definitionKey="compliance.custom_terms_of_service_feature_discovery"
-              key="compliance.custom_terms_of_service_feature_discovery"
-              name="compliance/custom_terms_of_service"
-              restrictedIndicator={
-                <RestrictedIndicator
-                  blocked={true}
-                  minimumPlanRequiredForFeature="enterprise"
-                  tooltipMessageBlocked={
-                    Object {
-                      "defaultMessage": "This is {article} {minimumPlanRequiredForFeature} feature, available with an upgrade or free {trialLength}-day trial",
-                      "id": "admin.sidebar.restricted_indicator.tooltip.message.blocked",
-                    }
-                  }
-                  useModal={false}
-                />
-              }
-              title={
-                <Memo(MemoizedFormattedMessage)
-                  defaultMessage="Custom Terms of Service"
-                  id="admin.sidebar.customTermsOfService"
                 />
               }
             />

@@ -27,8 +27,6 @@ describe('components/user_settings/display/UserSettingsDisplay', () => {
         enableAutoResponder: false,
         isCallsRingingEnabled: false,
         intl: {} as IntlShape,
-        isEnterpriseOrCloudOrSKUStarterFree: false,
-        isEnterpriseReady: true,
     };
 
     test('should match snapshot', () => {
@@ -39,24 +37,10 @@ describe('components/user_settings/display/UserSettingsDisplay', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
-    test('should match snapshot when its a starter free', () => {
-        const props = {...defaultProps, isEnterpriseOrCloudOrSKUStarterFree: true};
+    test('should show the highlight keywords section without a licence', () => {
+        renderWithContext(<UserSettingsNotifications {...defaultProps}/>);
 
-        const wrapper = renderWithContext(
-            <UserSettingsNotifications {...props}/>,
-        );
-
-        expect(wrapper).toMatchSnapshot();
-    });
-
-    test('should match snapshot when its team edition', () => {
-        const props = {...defaultProps, isEnterpriseReady: false};
-
-        const wrapper = renderWithContext(
-            <UserSettingsNotifications {...props}/>,
-        );
-
-        expect(wrapper).toMatchSnapshot();
+        expect(screen.getByText('Keywords that get highlighted (without notifications)')).toBeInTheDocument();
     });
 
     test('should show reply notifications section when CRT off', () => {

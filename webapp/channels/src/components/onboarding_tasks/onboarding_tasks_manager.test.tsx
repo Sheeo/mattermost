@@ -48,7 +48,7 @@ describe('onboarding tasks manager', () => {
         },
     };
 
-    it('Places all the elements (6 ignoring plugins) when user is first admin or admin', () => {
+    it('Places all the elements (5 ignoring plugins) when user is first admin or admin', () => {
         const store = configureStore(initialState);
 
         const wrapper = mount(
@@ -57,11 +57,11 @@ describe('onboarding tasks manager', () => {
             </Provider>,
         );
 
-        expect(wrapper.find('li')).toHaveLength(6);
+        expect(wrapper.find('li')).toHaveLength(5);
 
-        // find the visit system console and start_trial
+        // find the visit system console, and no start_trial
         expect(wrapper.findWhere((node) => node.key() === 'visit_system_console')).toHaveLength(1);
-        expect(wrapper.findWhere((node) => node.key() === 'start_trial')).toHaveLength(1);
+        expect(wrapper.findWhere((node) => node.key() === 'start_trial')).toHaveLength(0);
     });
 
     it('Removes start_trial and visit_system_console when user is end user', () => {

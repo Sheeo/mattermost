@@ -255,42 +255,4 @@ describe('components/sidebar/sidebar_header/sidebar_team_menu', () => {
             expect(screen.queryByText('Invite people')).not.toBeInTheDocument();
         });
     });
-
-    test('should show restricted indicator for "Create a team" on cloud free plan', async () => {
-        // State with cloud free plan
-        const stateWithCloudFree: DeepPartial<GlobalState> = {
-            ...initialState,
-            entities: {
-                ...initialState.entities,
-                general: {
-                    ...initialState.entities?.general,
-                    license: {
-                        ...initialState.entities?.general?.license,
-                        Cloud: 'true',
-                    },
-                },
-                cloud: {
-                    ...initialState.entities?.cloud,
-                    subscription: {
-                        is_free_trial: 'true',
-                    },
-                },
-            },
-        };
-
-        renderWithContext(
-            <SidebarTeamMenu {...baseProps}/>,
-            stateWithCloudFree,
-        );
-
-        screen.getByText(currentTeam.display_name).click();
-
-        await waitFor(() => {
-            expect(screen.getByText('Create a team')).toBeInTheDocument();
-
-            // Verify the RestrictedIndicator is rendered
-            expect(document.querySelector('.RestrictedIndicator__icon-tooltip')).toBeInTheDocument();
-        });
-    });
 });
-

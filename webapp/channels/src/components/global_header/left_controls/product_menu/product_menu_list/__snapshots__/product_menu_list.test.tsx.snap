@@ -5,12 +5,6 @@ exports[`components/global/product_switcher_menu should match snapshot with id 1
   <div
     onClick={[Function]}
   >
-    <MenuCloudTrial
-      id="menuCloudTrial"
-    />
-    <MenuItemCloudLimit
-      id="menuItemCloudLimit"
-    />
     <Memo(SystemPermissionGate)
       permissions={
         Array [
@@ -116,7 +110,6 @@ exports[`components/global/product_switcher_menu should match snapshot with id 1
           "render": [Function],
         }
       }
-      disabled={false}
       icon={
         <AccountMultipleOutlineIcon
           size={18}
@@ -125,7 +118,6 @@ exports[`components/global/product_switcher_menu should match snapshot with id 1
       id="userGroups"
       modalId="user_groups"
       show={false}
-      sibling={false}
       text="User Groups"
     />
     <Memo(TeamPermissionGate)
@@ -193,12 +185,6 @@ exports[`components/global/product_switcher_menu should match snapshot with most
   <div
     onClick={[Function]}
   >
-    <MenuCloudTrial
-      id="menuCloudTrial"
-    />
-    <MenuItemCloudLimit
-      id="menuItemCloudLimit"
-    />
     <Memo(SystemPermissionGate)
       permissions={
         Array [
@@ -304,7 +290,6 @@ exports[`components/global/product_switcher_menu should match snapshot with most
           "render": [Function],
         }
       }
-      disabled={false}
       icon={
         <AccountMultipleOutlineIcon
           size={18}
@@ -313,7 +298,6 @@ exports[`components/global/product_switcher_menu should match snapshot with most
       id="userGroups"
       modalId="user_groups"
       show={false}
-      sibling={false}
       text="User Groups"
     />
     <Memo(TeamPermissionGate)
@@ -394,7 +378,6 @@ exports[`components/global/product_switcher_menu should match userGroups snapsho
       "render": [Function],
     }
   }
-  disabled={false}
   icon={
     <AccountMultipleOutlineIcon
       size={18}
@@ -403,97 +386,6 @@ exports[`components/global/product_switcher_menu should match userGroups snapsho
   id="userGroups"
   modalId="user_groups"
   show={true}
-  sibling={false}
-  text="User Groups"
-/>
-`;
-
-exports[`components/global/product_switcher_menu should match userGroups snapshot with cloud free 1`] = `
-<MenuItemToggleModalRedux
-  dialogProps={
-    Object {
-      "backButtonAction": [Function],
-    }
-  }
-  dialogType={
-    Object {
-      "$$typeof": Symbol(react.forward_ref),
-      "WrappedComponent": Object {
-        "$$typeof": Symbol(react.memo),
-        "compare": null,
-        "type": [Function],
-      },
-      "render": [Function],
-    }
-  }
-  disabled={true}
-  icon={
-    <AccountMultipleOutlineIcon
-      size={18}
-    />
-  }
-  id="userGroups"
-  modalId="user_groups"
-  show={true}
-  sibling={
-    <RestrictedIndicator
-      blocked={true}
-      feature="mattermost.feature.custom_user_groups"
-      messageAdminPostTrial="User groups are a way to organize users and apply actions to all users within that group. Upgrade to the Professional plan to create unlimited user groups."
-      messageAdminPreTrial="Create unlimited user groups with one of our paid plans. Get the full experience of Enterprise when you start a free, 30 day trial."
-      messageEndUser="User groups are a way to organize users and apply actions to all users within that group."
-      minimumPlanRequiredForFeature="professional"
-      titleAdminPostTrial="Upgrade to create unlimited user groups"
-      titleAdminPreTrial="Try unlimited user groups with a free trial"
-      titleEndUser="User groups available in paid plans"
-      tooltipMessage="During your trial you are able to create user groups. These user groups will be archived after your trial."
-    />
-  }
-  text="User Groups"
-/>
-`;
-
-exports[`components/global/product_switcher_menu should match userGroups snapshot with cloud free trial 1`] = `
-<MenuItemToggleModalRedux
-  dialogProps={
-    Object {
-      "backButtonAction": [Function],
-    }
-  }
-  dialogType={
-    Object {
-      "$$typeof": Symbol(react.forward_ref),
-      "WrappedComponent": Object {
-        "$$typeof": Symbol(react.memo),
-        "compare": null,
-        "type": [Function],
-      },
-      "render": [Function],
-    }
-  }
-  disabled={false}
-  icon={
-    <AccountMultipleOutlineIcon
-      size={18}
-    />
-  }
-  id="userGroups"
-  modalId="user_groups"
-  show={true}
-  sibling={
-    <RestrictedIndicator
-      blocked={false}
-      feature="mattermost.feature.custom_user_groups"
-      messageAdminPostTrial="User groups are a way to organize users and apply actions to all users within that group. Upgrade to the Professional plan to create unlimited user groups."
-      messageAdminPreTrial="Create unlimited user groups with one of our paid plans. Get the full experience of Enterprise when you start a free, 30 day trial."
-      messageEndUser="User groups are a way to organize users and apply actions to all users within that group."
-      minimumPlanRequiredForFeature="professional"
-      titleAdminPostTrial="Upgrade to create unlimited user groups"
-      titleAdminPreTrial="Try unlimited user groups with a free trial"
-      titleEndUser="User groups available in paid plans"
-      tooltipMessage="During your trial you are able to create user groups. These user groups will be archived after your trial."
-    />
-  }
   text="User Groups"
 />
 `;
@@ -508,12 +400,6 @@ exports[`components/global/product_switcher_menu should show integrations should
   <div
     onClick={[Function]}
   >
-    <MenuCloudTrial
-      id="menuCloudTrial"
-    />
-    <MenuItemCloudLimit
-      id="menuItemCloudLimit"
-    />
     <Memo(SystemPermissionGate)
       permissions={
         Array [
@@ -619,7 +505,6 @@ exports[`components/global/product_switcher_menu should show integrations should
           "render": [Function],
         }
       }
-      disabled={false}
       icon={
         <AccountMultipleOutlineIcon
           size={18}
@@ -628,7 +513,6 @@ exports[`components/global/product_switcher_menu should show integrations should
       id="userGroups"
       modalId="user_groups"
       show={false}
-      sibling={false}
       text="User Groups"
     />
     <Memo(TeamPermissionGate)

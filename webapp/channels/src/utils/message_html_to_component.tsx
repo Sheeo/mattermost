@@ -6,7 +6,6 @@ import type {AllHTMLAttributes} from 'react';
 import React from 'react';
 
 import AtMention from 'components/at_mention';
-import AtPlanMention from 'components/at_plan_mention';
 import AtSumOfMembersMention from 'components/at_sum_members_mention';
 import CodeBlock from 'components/code_block/code_block';
 import LatexBlock from 'components/latex_block';
@@ -34,7 +33,6 @@ export type Options = Partial<{
     emoji: boolean;
     messageMetadata: any;
     images: boolean;
-    atPlanMentions: boolean;
     channelId: string;
     channelIsShared: boolean;
 
@@ -160,22 +158,6 @@ export default function messageHtmlToComponent(html: string, options: Options = 
                         userIds={options.userIds || []}
                         messageMetadata={options.messageMetadata}
                         text={mentionName}
-                    />);
-                return sumOfMembersMention;
-            },
-        });
-    }
-
-    if (options.atPlanMentions) {
-        const mentionAttrib = 'data-plan-mention';
-        processingInstructions.push({
-            replaceChildren: true,
-            shouldProcessNode: (node: any) => node.attribs && node.attribs[mentionAttrib],
-            processNode: (node: any) => {
-                const mentionName = node.attribs[mentionAttrib];
-                const sumOfMembersMention = (
-                    <AtPlanMention
-                        plan={mentionName}
                     />);
                 return sumOfMembersMention;
             },

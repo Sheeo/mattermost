@@ -9,7 +9,7 @@ import type {
     IntlShape,
 } from 'react-intl';
 
-import type {CloudState, Product} from '@mattermost/types/cloud';
+import type {CloudState} from '@mattermost/types/cloud';
 import type {AdminConfig, ClientLicense} from '@mattermost/types/config';
 import type {JobType} from '@mattermost/types/jobs';
 
@@ -192,11 +192,6 @@ export type AdminDefinitionConfigSchemaSection = {
     isHidden?: Check;
 }
 
-type RestrictedIndicatorType = {
-    value: (cloud: CloudState) => JSX.Element;
-    shouldDisplay: (license: ClientLicense, subscriptionProduct: Product|undefined) => boolean;
-}
-
 export type AdminDefinitionSubSectionSchema = AdminDefinitionConfigSchemaComponent | AdminDefinitionConfigSchemaSettings;
 
 export type AdminDefinitionSubSection = {
@@ -204,10 +199,8 @@ export type AdminDefinitionSubSection = {
     title?: string | MessageDescriptor;
     searchableStrings?: SearchableStrings;
     isHidden?: Check;
-    isDiscovery?: boolean;
     isDisabled?: Check;
     schema: AdminDefinitionSubSectionSchema;
-    restrictedIndicator?: RestrictedIndicatorType;
 }
 
 export type AdminDefinitionSection = {

@@ -151,7 +151,6 @@ function Markdown({
         disableGroupHighlight: options?.disableGroupHighlight,
         editedAt,
         atSumOfMembersMentions: options?.atSumOfMembersMentions,
-        atPlanMentions: options?.atPlanMentions,
     });
 }
 

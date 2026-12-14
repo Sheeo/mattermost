@@ -119,18 +119,13 @@ export default class PostMarkdown extends React.PureComponent<Props> {
             this.props?.renderEmoticonsAsEmoji,
         );
 
-        let highlightKeys;
-        if (!this.props.isEnterpriseOrCloudOrSKUStarterFree && this.props.isEnterpriseReady) {
-            highlightKeys = this.props.highlightKeys;
-        }
-
         return (
             <Markdown
                 imageProps={this.props.imageProps}
                 message={message}
                 proxyImages={proxyImages}
                 mentionKeys={this.props.mentionKeys}
-                highlightKeys={highlightKeys}
+                highlightKeys={this.props.highlightKeys}
                 options={options}
                 channelNamesMap={channelNamesMap}
                 hasPluginTooltips={this.props.hasPluginTooltips}

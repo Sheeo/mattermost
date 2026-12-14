@@ -22,7 +22,6 @@ describe('MobileSidebarRightItems', () => {
         moreTeamsToJoin: false,
         pluginMenuItems: [],
         isMentionSearch: false,
-        usageDeltaTeams: 0,
         siteName: 'site-name',
         isLicensedForLDAPGroups: false,
         guestAccessEnabled: true,
@@ -33,8 +32,6 @@ describe('MobileSidebarRightItems', () => {
             closeRhsMenu: jest.fn(),
         },
         teamIsGroupConstrained: false,
-        isStarterFree: false,
-        isFreeTrial: false,
         intl: {
             formatMessage: ({defaultMessage}) => defaultMessage,
         } as MockIntl,

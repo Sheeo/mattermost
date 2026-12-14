@@ -9,7 +9,6 @@ import {InformationOutlineIcon} from '@mattermost/compass-icons/components';
 import ExternalLink from 'components/external_link';
 import type {Notice} from 'components/system_notice/types';
 
-import {DocLinks} from 'utils/constants';
 import * as ServerVersion from 'utils/server_version';
 import * as UserAgent from 'utils/user_agent';
 
@@ -55,90 +54,6 @@ const notices: Notice[] = [
             if (config.InstallationDate >= new Date(2018, 5, 16, 0, 0, 0, 0).getTime()) {
                 return false;
             }
-            return true;
-        },
-    },
-    {
-        name: 'advanced_permissions',
-        adminOnly: true,
-        title: (
-            <FormattedMessage
-                id='system_notice.title'
-                defaultMessage='Notice from Mattermost'
-            />
-        ),
-        body: (
-            <FormattedMessage
-                id='system_notice.body.permissions'
-                defaultMessage='Some policy and permission System Console settings have moved with the release of <link>advanced permissions</link> into Mattermost Free and Professional.'
-                values={{
-                    link: (msg: React.ReactNode) => (
-                        <ExternalLink
-                            href={DocLinks.ONBOARD_ADVANCED_PERMISSIONS}
-                            location='system_notices'
-                        >
-                            {msg}
-                        </ExternalLink>
-                    ),
-                }}
-            />
-        ),
-        allowForget: true,
-        show: (serverVersion, config, license) => {
-            if (license.IsLicensed === 'false') {
-                return false;
-            }
-            if (config.InstallationDate > new Date(2018, 5, 16, 0, 0, 0, 0).getTime()) {
-                return false;
-            }
-            if (license.IsLicensed === 'true' && license.IssuedAt > new Date(2018, 5, 16, 0, 0, 0, 0).getTime()) {
-                return false;
-            }
-            return true;
-        },
-    },
-    {
-        name: 'ee_upgrade_advice',
-        adminOnly: true,
-        title: (
-            <FormattedMessage
-                id='system_notice.title'
-                defaultMessage='Notice from Mattermost'
-            />
-        ),
-        body: (
-            <FormattedMessage
-                id='system_notice.body.ee_upgrade_advice'
-                defaultMessage='Enterprise Edition is recommended to ensure optimal operation and reliability. <link>Learn more</link>.'
-                values={{
-                    link: (msg: React.ReactNode) => (
-                        <ExternalLink
-                            href='https://mattermost.com/performance'
-                            location='system_notices'
-                        >
-                            {msg}
-                        </ExternalLink>
-                    ),
-                }}
-            />
-        ),
-        allowForget: false,
-        show: (serverVersion, config, license, analytics) => {
-            const USERS_THRESHOLD = 10000;
-
-            // If we don't have the analytics yet, don't show
-            if (!analytics || Object.hasOwn(analytics, 'TOTAL_USERS')) {
-                return false;
-            }
-
-            if (analytics.TOTAL_USERS && analytics.TOTAL_USERS < USERS_THRESHOLD) {
-                return false;
-            }
-
-            if (license.IsLicensed === 'true' && license.Cluster === 'true') {
-                return false;
-            }
-
             return true;
         },
     },
