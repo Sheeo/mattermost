@@ -29,7 +29,20 @@ type EmailMessageAttachment struct {
 	FieldRows []FieldRow
 }
 
+// stickerPostType is the post type of the stickers plugin (com.github.mattermost-plugin-stickers).
+// Its posts carry the sticker as a markdown image with a size suffix, which reads badly as email
+// text, so emails describe the sticker by name instead.
+const stickerPostType = "custom_sticker"
+
 func (es *Service) GetMessageForNotification(post *model.Post, teamName, siteUrl string, translateFunc i18n.TranslateFunc) string {
+	if post.Type == stickerPostType {
+		name, _ := post.GetProp("sticker_name").(string)
+		if name = strings.TrimSpace(name); name == "" {
+			return html.EscapeString(translateFunc("api.post.get_message_for_notification.sticker_sent_unnamed"))
+		}
+		return html.EscapeString(translateFunc("api.post.get_message_for_notification.sticker_sent", map[string]any{"Name": name}))
+	}
+
 	if strings.TrimSpace(post.Message) != "" || len(post.FileIds) == 0 {
 		return es.prepareNotificationMessageForEmail(post.Message, teamName, siteUrl)
 	}

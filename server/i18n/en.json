@@ -2699,6 +2699,14 @@
     }
   },
   {
+    "id": "api.post.get_message_for_notification.sticker_sent",
+    "translation": "Sent a sticker: {{.Name}}"
+  },
+  {
+    "id": "api.post.get_message_for_notification.sticker_sent_unnamed",
+    "translation": "Sent a sticker."
+  },
+  {
     "id": "api.post.move_thread.disabled.app_error",
     "translation": "Thread moving is disabled"
   },

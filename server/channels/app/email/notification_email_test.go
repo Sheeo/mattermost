@@ -72,3 +72,37 @@ func TestProcessMessageAttachments(t *testing.T) {
 	require.Equal(t, processedAttachmentsPost[0].FieldRows[0].Cells[0].Title, "message attachment 1 field 1 title")
 	require.Equal(t, processedAttachmentsPost[1].Color, "#FF0000")
 }
+
+func TestGetMessageForNotificationSticker(t *testing.T) {
+	es := &Service{}
+	var gotID string
+	var gotArgs map[string]any
+	translate := func(id string, args ...any) string {
+		gotID = id
+		if len(args) > 0 {
+			gotArgs, _ = args[0].(map[string]any)
+		}
+		if id == "api.post.get_message_for_notification.sticker_sent_unnamed" {
+			return "Sent a sticker."
+		}
+		return "Sent a sticker: " + gotArgs["Name"].(string)
+	}
+
+	post := &model.Post{
+		Type:    "custom_sticker",
+		Message: "![wave <b>](/plugins/com.github.mattermost-plugin-stickers/api/v1/stickers/abc/image =200x200)",
+	}
+	post.AddProp("sticker_name", " wave <b> ")
+
+	got := es.GetMessageForNotification(post, "team", "https://example.com", translate)
+	require.Equal(t, "api.post.get_message_for_notification.sticker_sent", gotID)
+	require.Equal(t, "wave <b>", gotArgs["Name"])
+	require.Equal(t, "Sent a sticker: wave &lt;b&gt;", got)
+
+	t.Run("missing name", func(t *testing.T) {
+		p := &model.Post{Type: "custom_sticker"}
+		got := es.GetMessageForNotification(p, "team", "https://example.com", translate)
+		require.Equal(t, "api.post.get_message_for_notification.sticker_sent_unnamed", gotID)
+		require.Equal(t, "Sent a sticker.", got)
+	})
+}
