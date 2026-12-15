@@ -84,7 +84,10 @@ const Avatar = forwardRef<HTMLElement, Props & Attrs>(({
     function handleOnError(e: SyntheticEvent<HTMLImageElement, Event>) {
         const fallbackSrc = (url && isURLForUser(url)) ? replaceURLWithDefaultImageURL(url) : BotDefaultIcon;
 
-        if (e.currentTarget.src !== fallbackSrc) {
+        // Compare against the src attribute rather than the src property: the property is always an absolute URL,
+        // so it never equals a relative fallback such as BotDefaultIcon. If the fallback itself fails to load, that
+        // mismatch would reassign it on every error event and refetch it in a tight loop.
+        if (e.currentTarget.getAttribute('src') !== fallbackSrc) {
             e.currentTarget.src = fallbackSrc;
         }
     }
