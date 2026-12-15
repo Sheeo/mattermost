@@ -1,10 +1,12 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import {act, render} from '@testing-library/react';
 import {shallow} from 'enzyme';
 import React from 'react';
 
 import FilePreviewModal from 'components/file_preview_modal/file_preview_modal';
+import ImagePreview from 'components/file_preview_modal/image_preview';
 
 import Constants from 'utils/constants';
 import {TestHelper} from 'utils/test_helper';
@@ -316,5 +318,98 @@ describe('components/FilePreviewModal', () => {
         const wrapper = shallow(<FilePreviewModal {...props}/>);
 
         expect(wrapper).toMatchSnapshot();
+    });
+});
+
+describe('components/FilePreviewModal original image loading', () => {
+    class MockImage {
+        static instances: MockImage[] = [];
+        onload: (() => void) | null = null;
+        onerror: (() => void) | null = null;
+        src = '';
+
+        constructor() {
+            MockImage.instances.push(this);
+        }
+    }
+
+    const originalGlobalImage = global.Image;
+
+    beforeEach(() => {
+        MockImage.instances = [];
+        (global as any).Image = MockImage;
+    });
+
+    afterEach(() => {
+        (global as any).Image = originalGlobalImage;
+    });
+
+    const baseProps = {
+        fileInfos: [TestHelper.getFileInfoMock({id: 'file_id', extension: 'png'})],
+        startIndex: 0,
+        canDownloadFiles: true,
+        enablePublicLink: true,
+        isMobileView: false,
+        post: TestHelper.getPostMock(),
+        onExited: jest.fn(),
+    };
+
+    const imageFileInfo = TestHelper.getFileInfoMock({id: 'file_id', extension: 'png', has_preview_image: true});
+
+    const renderImagePreview = (modalProps: Record<string, unknown>) => {
+        const wrapper = shallow<FilePreviewModal>(
+            <FilePreviewModal
+                {...baseProps}
+                {...modalProps}
+            />,
+        );
+        wrapper.setState({loaded: [true]});
+
+        const imagePreviewProps = wrapper.find(ImagePreview).props();
+        return render(<ImagePreview {...imagePreviewProps}/>);
+    };
+
+    test('requests the original when files can be downloaded and swaps to it once loaded', () => {
+        const {container} = renderImagePreview({fileInfos: [imageFileInfo]});
+
+        expect(container.querySelector('img')?.getAttribute('src')).toBe('/api/v4/files/file_id/preview');
+        expect(MockImage.instances).toHaveLength(1);
+        expect(MockImage.instances[0].src).toBe('/api/v4/files/file_id');
+
+        act(() => {
+            MockImage.instances[0].onload?.();
+        });
+
+        expect(container.querySelector('img')?.getAttribute('src')).toBe('/api/v4/files/file_id');
+    });
+
+    test('keeps showing the preview if the original fails to load', () => {
+        const {container} = renderImagePreview({fileInfos: [imageFileInfo]});
+
+        act(() => {
+            MockImage.instances[0].onerror?.();
+        });
+
+        expect(container.querySelector('img')?.getAttribute('src')).toBe('/api/v4/files/file_id/preview');
+    });
+
+    test('does not request the original when files cannot be downloaded', () => {
+        const {container} = renderImagePreview({fileInfos: [imageFileInfo], canDownloadFiles: false});
+
+        expect(container.querySelector('img')?.getAttribute('src')).toBe('/api/v4/files/file_id/preview');
+        expect(MockImage.instances).toHaveLength(0);
+    });
+
+    test('does not request the original for external images', () => {
+        const externalImage = {
+            has_preview_image: true,
+            link: 'https://example.com/image.png',
+            extension: 'png',
+            name: 'External Image',
+        };
+        const {container} = renderImagePreview({fileInfos: [externalImage]});
+
+        expect(container.querySelector('img')?.getAttribute('src')).toBe('https://example.com/image.png');
+        expect(MockImage.instances).toHaveLength(0);
     });
 });
