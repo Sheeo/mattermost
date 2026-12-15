@@ -769,7 +769,12 @@ func TestUploadFiles(t *testing.T) {
 							compare(client.GetFileThumbnail, tc.expectedImageThumbnailNames[i])
 						}
 						if len(tc.expectedImageThumbnailNames) > i {
-							compare(client.GetFilePreview, tc.expectedImagePreviewNames[i])
+							// Small PNG and WebP originals are served in place of their preview.
+							previewName := tc.expectedImagePreviewNames[i]
+							if previewServesOriginal(dbInfo, func() int64 { return 0 }) {
+								previewName = tc.expectedPayloadNames[i]
+							}
+							compare(client.GetFilePreview, previewName)
 						}
 					}
 
@@ -1210,6 +1215,7 @@ func TestGetFilePreview(t *testing.T) {
 	data, _, err := client.GetFilePreview(context.Background(), fileId)
 	require.NoError(t, err)
 	require.NotEqual(t, 0, len(data), "should not be empty")
+	require.Equal(t, sent, data, "a small PNG should be served as the original instead of its preview")
 
 	_, resp, err := client.GetFilePreview(context.Background(), "junk")
 	require.Error(t, err)
@@ -1569,4 +1575,35 @@ func TestSearchFilesAcrossTeams(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, fileInfos.Order, 1, "wrong search")
 	require.Equal(t, fileInfos.FileInfos[fileInfos.Order[0]].ChannelId, channels[0].Id, "wrong search")
+}
+
+func TestPreviewServesOriginal(t *testing.T) {
+	mainHelper.Parallel(t)
+
+	const mb = int64(1 << 20)
+	sizeOf := func(n int64) func() int64 { return func() int64 { return n } }
+	mustNotAsk := func() int64 { t.Fatal("preview size should not be needed"); return 0 }
+
+	tests := []struct {
+		name        string
+		info        *model.FileInfo
+		previewSize func() int64
+		want        bool
+	}{
+		{"small png", &model.FileInfo{Path: "f", MimeType: "image/png", Size: 155 * 1024}, mustNotAsk, true},
+		{"png at the byte limit", &model.FileInfo{Path: "f", MimeType: "image/png", Size: mb}, mustNotAsk, true},
+		{"large png barely bigger than preview", &model.FileInfo{Path: "f", MimeType: "image/png", Size: 3 * mb}, sizeOf(2 * mb), true},
+		{"large png much bigger than preview", &model.FileInfo{Path: "f", MimeType: "image/png", Size: 4 * mb}, sizeOf(2 * mb), false},
+		{"large png with unknown preview size", &model.FileInfo{Path: "f", MimeType: "image/png", Size: 3 * mb}, sizeOf(0), false},
+		{"small webp", &model.FileInfo{Path: "f", MimeType: "image/webp", Size: 200 * 1024}, mustNotAsk, true},
+		{"small jpeg keeps its preview", &model.FileInfo{Path: "f", MimeType: "image/jpeg", Size: 200 * 1024}, mustNotAsk, false},
+		{"gif keeps its preview", &model.FileInfo{Path: "f", MimeType: "image/gif", Size: 200 * 1024}, mustNotAsk, false},
+		{"no original path", &model.FileInfo{MimeType: "image/png", Size: 200 * 1024}, mustNotAsk, false},
+		{"unknown size", &model.FileInfo{Path: "f", MimeType: "image/png"}, mustNotAsk, false},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			require.Equal(t, tc.want, previewServesOriginal(tc.info, tc.previewSize))
+		})
+	}
 }

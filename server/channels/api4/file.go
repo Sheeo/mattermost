@@ -627,6 +627,39 @@ func getFileLink(c *Context, w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+const (
+	// previewOriginalMaxBytes and previewOriginalMaxRatio decide when getFilePreview sends the
+	// original image instead of the generated preview; see previewServesOriginal.
+	previewOriginalMaxBytes = 1 << 20
+	previewOriginalMaxRatio = 1.5
+)
+
+// previewOriginalTypes are the original image types getFilePreview may send in place of the
+// preview. They are lossless formats every client displays and that carry no EXIF orientation
+// the generated preview would otherwise correct. GIFs are left out because their preview is a
+// still frame and clients already fetch the original when they want the animation.
+var previewOriginalTypes = map[string]bool{
+	"image/png":  true,
+	"image/webp": true,
+}
+
+// previewServesOriginal reports whether a preview request should be answered with the original
+// image. Previews are scaled down to imagePreviewWidth (1920px), which makes the text in wide
+// screenshots unreadable on clients that only ever load the preview, such as the mobile app.
+// When the original is small, or barely bigger than its preview, sending it costs little and
+// keeps it legible. previewSize is only called for originals over previewOriginalMaxBytes and
+// should return 0 if the preview's size is unknown.
+func previewServesOriginal(info *model.FileInfo, previewSize func() int64) bool {
+	if info.Path == "" || info.Size <= 0 || !previewOriginalTypes[info.MimeType] {
+		return false
+	}
+	if info.Size <= previewOriginalMaxBytes {
+		return true
+	}
+	ps := previewSize()
+	return ps > 0 && float64(info.Size) <= previewOriginalMaxRatio*float64(ps)
+}
+
 func getFilePreview(c *Context, w http.ResponseWriter, r *http.Request) {
 	c.RequireFileId()
 	if c.Err != nil {
@@ -662,7 +695,18 @@ func getFilePreview(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	fileReader, err := c.App.FileReader(info.PreviewPath)
+	path, contentType, size := info.PreviewPath, PreviewImageType, int64(0)
+	if previewServesOriginal(info, func() int64 {
+		previewSize, sizeErr := c.App.FileSize(info.PreviewPath)
+		if sizeErr != nil {
+			return 0
+		}
+		return previewSize
+	}) {
+		path, contentType, size = info.Path, info.MimeType, info.Size
+	}
+
+	fileReader, err := c.App.FileReader(path)
 	if err != nil {
 		c.Err = err
 		c.Err.StatusCode = http.StatusNotFound
@@ -670,7 +714,7 @@ func getFilePreview(c *Context, w http.ResponseWriter, r *http.Request) {
 	}
 	defer fileReader.Close()
 
-	web.WriteFileResponse(info.Name, PreviewImageType, 0, time.Unix(0, info.UpdateAt*int64(1000*1000)), *c.App.Config().ServiceSettings.WebserverMode, fileReader, forceDownload, w, r)
+	web.WriteFileResponse(info.Name, contentType, size, time.Unix(0, info.UpdateAt*int64(1000*1000)), *c.App.Config().ServiceSettings.WebserverMode, fileReader, forceDownload, w, r)
 
 	auditRec := c.MakeAuditRecord("getFilePreview", model.AuditStatusSuccess)
 	defer c.LogAuditRec(auditRec)
