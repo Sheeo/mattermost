@@ -45,6 +45,7 @@ declare module 'components/dynamic_virtualized_list' {
     export class DynamicVirtualizedList extends React.PureComponent<DynamicVirtualizedListProps> {
         scrollTo(scrollOffset: number, scrollByValue?: number, useAnimationFrame?: boolean): void;
         scrollToItem(index: number, align: string, offset?: number): void;
+        getScrollPosition(isAnchorable: (itemId: string) => boolean): {atBottom: boolean; itemId: string | null; offsetFromItem: number} | null;
         _getRangeToRender(): number[];
     }
 }

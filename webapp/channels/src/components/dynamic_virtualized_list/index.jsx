@@ -122,6 +122,34 @@ export class DynamicVirtualizedList extends PureComponent {
         this.scrollTo(offsetOfItem + offset);
     }
 
+    // Describes the current scroll position by the first row at or below the top of the view for which
+    // isAnchorable(itemId) holds, and how far the top of the view is below that row's top edge, so that
+    // scrollToItem(index, 'start', offsetFromItem) on a fresh list returns to the same place.
+    // Returns null until the list has made its initial scroll.
+    getScrollPosition(isAnchorable) {
+        const element = this._outerRef;
+        if (!element || !this.state.scrolledToInitIndex) {
+            return null;
+        }
+
+        const {scrollTop, scrollHeight, clientHeight} = element;
+        const atBottom = scrollHeight - clientHeight - scrollTop <= atBottomMargin;
+        const {itemOffsetMap, itemSizeMap} = this._listMetaData;
+        const {itemData} = this.props;
+
+        // Rows are newest first, so walk from the oldest, at the top, downwards.
+        for (let index = itemData.length - 1; index >= 0; index--) {
+            const itemId = itemData[index];
+            const size = itemSizeMap[itemId];
+            const offset = itemOffsetMap[itemId] || 0;
+            if (size && offset + size > scrollTop && isAnchorable(itemId)) {
+                return {atBottom, itemId, offsetFromItem: scrollTop - offset};
+            }
+        }
+
+        return {atBottom, itemId: null, offsetFromItem: 0};
+    }
+
     componentDidMount() {
         const {initialScrollOffset} = this.props;
 

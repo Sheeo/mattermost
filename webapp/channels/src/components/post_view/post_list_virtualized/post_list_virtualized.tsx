@@ -5,7 +5,7 @@ import React from 'react';
 import AutoSizer from 'react-virtualized-auto-sizer';
 
 import EventEmitter from 'mattermost-redux/utils/event_emitter';
-import {getNewMessagesIndex, isDateLine, isStartOfNewMessages} from 'mattermost-redux/utils/post_list';
+import {getNewMessagesIndex, isCombinedUserActivityPost, isDateLine, isStartOfNewMessages} from 'mattermost-redux/utils/post_list';
 
 import type {updateNewMessagesAtInChannel} from 'actions/global_actions';
 import type {CanLoadMorePosts} from 'actions/views/channel';
@@ -20,10 +20,18 @@ import ToastWrapper from 'components/toast_wrapper';
 import Pluggable from 'plugins/pluggable';
 import Constants, {PostListRowListIds, EventTypes, PostRequestTypes} from 'utils/constants';
 import DelayedAction from 'utils/delayed_action';
-import {getPreviousPostId, getLatestPostId} from 'utils/post_utils';
+import {getPreviousPostId, getLatestPostId, isIdNotPost} from 'utils/post_utils';
 import * as Utils from 'utils/utils';
 
 import LatestPostReader from './latest_post_reader';
+import {
+    RETURN_AT_BOTTOM_WITH_NEW_MESSAGES,
+    clearSavedScrollPosition,
+    getSavedScrollPosition,
+    getScrollTargetForSavedPosition,
+    saveScrollPosition,
+} from './scroll_position';
+import type {SavedScrollPosition} from './scroll_position';
 
 const OVERSCAN_COUNT_BACKWARD = 80;
 const OVERSCAN_COUNT_FORWARD = 80;
@@ -46,6 +54,9 @@ const virtListStyles = {
 };
 
 const OFFSET_TO_SHOW_TOAST = -50;
+
+// Rows we can save a scroll position against: real posts, whose ids stay the same between visits.
+const isAnchorablePost = (itemId: string) => !isIdNotPost(itemId) && !isCombinedUserActivityPost(itemId);
 
 type Props = {
 
@@ -152,6 +163,12 @@ export default class PostList extends React.PureComponent<Props, State> {
     mounted: boolean;
     newMessageLineIndex: number;
 
+    // Where the list was when we last left this channel, if anywhere.
+    savedScrollPosition: SavedScrollPosition | undefined;
+
+    // Set when the list is about to be remounted to jump somewhere new, so it mustn't save its old position.
+    skipSavingScrollPosition = false;
+
     constructor(props: Props) {
         super(props);
 
@@ -187,11 +204,20 @@ export default class PostList extends React.PureComponent<Props, State> {
 
         this.initRangeToRender = this.props.focusedPostId ? [0, MAXIMUM_POSTS_FOR_SLICING.permalink] : [0, MAXIMUM_POSTS_FOR_SLICING.channel];
 
+        if (props.focusedPostId) {
+            // A permalink takes you somewhere new, so forget where you were.
+            clearSavedScrollPosition(props.channelId);
+        } else {
+            this.savedScrollPosition = getSavedScrollPosition(props.channelId);
+        }
+
         let postIndex = 0;
+        let restoreTarget = null;
         if (props.focusedPostId) {
             postIndex = (this.props.postListIds || []).findIndex((postId) => postId === this.props.focusedPostId);
         } else {
-            postIndex = getNewMessagesIndex(props.postListIds || []);
+            restoreTarget = this.getScrollTargetForSavedPosition(props.postListIds || []);
+            postIndex = restoreTarget ? restoreTarget.index : getNewMessagesIndex(props.postListIds || []);
         }
         this.newMessageLineIndex = getNewMessagesIndex(props.postListIds || []);
 
@@ -200,6 +226,11 @@ export default class PostList extends React.PureComponent<Props, State> {
             Math.max(postIndex - 30, 0),
             Math.max(postIndex + 30, Math.min((props.postListIds || []).length - 1, maxPostsForSlicing)),
         ];
+        if (restoreTarget && restoreTarget.position === 'start') {
+            // Returning to a saved post: render everything older than it up front too. Rows above it that
+            // are only measured after the initial scroll would push it down the screen uncorrected.
+            this.initRangeToRender[1] = Math.max(this.initRangeToRender[1], (props.postListIds || []).length - 1);
+        }
         this.showSearchHintThreshold = this.getShowSearchHintThreshold();
     }
 
@@ -211,6 +242,12 @@ export default class PostList extends React.PureComponent<Props, State> {
     }
 
     getSnapshotBeforeUpdate(prevProps: Props) {
+        if (prevProps.channelId !== this.props.channelId) {
+            // The list is about to be replaced by the new channel's (it's keyed by channel), so save the old one's position.
+            this.saveScrollPosition(prevProps);
+            this.savedScrollPosition = this.props.focusedPostId ? undefined : getSavedScrollPosition(this.props.channelId);
+        }
+
         if (this.postListRef && this.postListRef.current) {
             const postsAddedAtTop = this.props.postListIds && this.props.postListIds.length !== (prevProps.postListIds || []).length && this.props.postListIds[0] === (prevProps.postListIds || [])[0];
             const channelHeaderAdded = this.props.atOldestPost !== prevProps.atOldestPost;
@@ -256,6 +293,7 @@ export default class PostList extends React.PureComponent<Props, State> {
     }
 
     componentWillUnmount() {
+        this.saveScrollPosition(this.props);
         this.mounted = false;
         window.removeEventListener('resize', this.handleWindowResize);
         EventEmitter.removeListener(EventTypes.POST_LIST_SCROLL_TO_BOTTOM, this.scrollToLatestMessages);
@@ -306,6 +344,41 @@ export default class PostList extends React.PureComponent<Props, State> {
 
         return nextState;
     }
+
+    saveScrollPosition = (props: Props) => {
+        if (this.skipSavingScrollPosition) {
+            return;
+        }
+
+        const position = this.listRef.current?.getScrollPosition(isAnchorablePost);
+        if (!position) {
+            // The list never settled, so leave whatever was saved before.
+            return;
+        }
+
+        if (position.atBottom && props.atLatestPost) {
+            saveScrollPosition(props.channelId, {atBottom: true, latestPostId: getLatestPostId(props.postListIds || [])});
+        } else if (position.itemId) {
+            saveScrollPosition(props.channelId, {atBottom: false, anchorPostId: position.itemId, offsetFromAnchor: position.offsetFromItem});
+        } else {
+            clearSavedScrollPosition(props.channelId);
+        }
+    };
+
+    // Called before the list is remounted to show a different part of the channel.
+    forgetScrollPosition = () => {
+        clearSavedScrollPosition(this.props.channelId);
+        this.skipSavingScrollPosition = true;
+    };
+
+    getScrollTargetForSavedPosition = (listIds: string[]) => {
+        return getScrollTargetForSavedPosition(
+            this.savedScrollPosition,
+            listIds,
+            getLatestPostId(this.props.postListIds || []),
+            RETURN_AT_BOTTOM_WITH_NEW_MESSAGES,
+        );
+    };
 
     handleWindowResize = () => {
         this.showSearchHintThreshold = this.getShowSearchHintThreshold();
@@ -376,6 +449,7 @@ export default class PostList extends React.PureComponent<Props, State> {
     };
 
     scrollToFailed = (index: number) => {
+        this.forgetScrollPosition();
         if (index === 0) {
             this.props.actions.changeUnreadChunkTimeStamp(0);
         } else {
@@ -583,6 +657,11 @@ export default class PostList extends React.PureComponent<Props, State> {
             };
         }
 
+        const restoreTarget = this.getScrollTargetForSavedPosition(this.state.postListIds);
+        if (restoreTarget) {
+            return restoreTarget;
+        }
+
         if (this.props.shouldStartFromBottomWhenUnread) {
             return {
                 index: 0,
@@ -616,14 +695,17 @@ export default class PostList extends React.PureComponent<Props, State> {
 
     scrollToLatestMessages = () => {
         if (this.props.atLatestPost) {
+            clearSavedScrollPosition(this.props.channelId);
             this.scrollToBottom();
         } else {
+            this.forgetScrollPosition();
             this.updateNewMessagesAtInChannel();
             this.props.actions.changeUnreadChunkTimeStamp(0);
         }
     };
 
     scrollToUnreadMessages = () => {
+        this.forgetScrollPosition();
         this.props.actions.toggleShouldStartFromBottomWhenUnread();
     };
 

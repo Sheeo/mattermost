@@ -13,6 +13,26 @@ import PostListRow from 'components/post_view/post_list_row';
 import {PostListRowListIds, PostRequestTypes} from 'utils/constants';
 
 import PostList from './post_list_virtualized';
+import {
+    ReturnWithNewMessages,
+    clearAllSavedScrollPositions,
+    getSavedScrollPosition,
+    saveScrollPosition,
+} from './scroll_position';
+import type {ReturnWithNewMessagesTarget} from './scroll_position';
+
+// Lets tests flip the switch for the at-bottom-with-new-messages case.
+let mockReturnAtBottomWithNewMessages: ReturnWithNewMessagesTarget | undefined;
+jest.mock('./scroll_position', () => {
+    const actual = jest.requireActual('./scroll_position');
+    return {
+        __esModule: true,
+        ...actual,
+        get RETURN_AT_BOTTOM_WITH_NEW_MESSAGES() {
+            return mockReturnAtBottomWithNewMessages ?? actual.RETURN_AT_BOTTOM_WITH_NEW_MESSAGES;
+        },
+    };
+});
 
 describe('PostList', () => {
     const baseActions = {
@@ -650,5 +670,153 @@ describe('PostList', () => {
         const instance = wrapper.instance();
         const initScrollToIndex = instance.initScrollToIndex();
         expect(initScrollToIndex).toEqual({index: 5, position: 'start', offset: -50});
+    });
+
+    describe('scroll position restore', () => {
+        const postListIds = [
+            'post1',
+            'post2',
+            PostListRowListIds.START_OF_NEW_MESSAGES + 1551711601000,
+            'post3',
+            'post4',
+            'post5',
+        ];
+        const props = {...baseProps, postListIds, atLatestPost: true};
+
+        const mockList = (position: ReturnType<DynamicVirtualizedList['getScrollPosition']>) => ({
+            current: {getScrollPosition: jest.fn(() => position)} as unknown as DynamicVirtualizedList,
+        });
+
+        beforeEach(() => {
+            clearAllSavedScrollPositions();
+            mockReturnAtBottomWithNewMessages = undefined;
+        });
+
+        test('uses the usual target when nothing was saved', () => {
+            const wrapper = shallow<PostList>(<PostList {...props}/>);
+            expect(wrapper.instance().initScrollToIndex()).toEqual({index: 2, position: 'start', offset: -50});
+        });
+
+        test('returns to the saved post when scrolled up, rendering everything older than it up front', () => {
+            const ids = Array.from({length: 200}, (_, i) => `post${i}`);
+            saveScrollPosition('channel', {atBottom: false, anchorPostId: 'post20', offsetFromAnchor: 17});
+
+            const wrapper = shallow<PostList>(
+                <PostList
+                    {...props}
+                    postListIds={ids}
+                />,
+            );
+            const instance = wrapper.instance();
+
+            expect(instance.initScrollToIndex()).toEqual({index: 20, position: 'start', offset: 17});
+            expect(instance.initRangeToRender).toEqual([0, 199]);
+        });
+
+        test('falls back to the usual target when the saved post is gone', () => {
+            saveScrollPosition('channel', {atBottom: false, anchorPostId: 'deleted', offsetFromAnchor: 0});
+            const wrapper = shallow<PostList>(<PostList {...props}/>);
+            expect(wrapper.instance().initScrollToIndex()).toEqual({index: 2, position: 'start', offset: -50});
+        });
+
+        test('returns to the bottom when at the bottom and nothing new arrived, ignoring an old new messages line', () => {
+            saveScrollPosition('channel', {atBottom: true, latestPostId: 'post1'});
+            const wrapper = shallow<PostList>(<PostList {...props}/>);
+            expect(wrapper.instance().initScrollToIndex()).toEqual({index: 0, position: 'end'});
+        });
+
+        test('at the bottom with new messages, lands on the new messages line by default', () => {
+            saveScrollPosition('channel', {atBottom: true, latestPostId: 'post3'});
+            const wrapper = shallow<PostList>(<PostList {...props}/>);
+            expect(wrapper.instance().initScrollToIndex()).toEqual({index: 2, position: 'start', offset: -50});
+        });
+
+        test('at the bottom with new messages, lands on the new bottom when the switch says so', () => {
+            mockReturnAtBottomWithNewMessages = ReturnWithNewMessages.NEW_BOTTOM;
+            saveScrollPosition('channel', {atBottom: true, latestPostId: 'post3'});
+            const wrapper = shallow<PostList>(<PostList {...props}/>);
+            expect(wrapper.instance().initScrollToIndex()).toEqual({index: 0, position: 'end'});
+        });
+
+        test('a permalink wins over, and clears, the saved position', () => {
+            saveScrollPosition('channel', {atBottom: false, anchorPostId: 'post4', offsetFromAnchor: 0});
+            const wrapper = shallow<PostList>(
+                <PostList
+                    {...props}
+                    focusedPostId='post3'
+                />,
+            );
+            expect(wrapper.instance().initScrollToIndex()).toEqual({index: 3, position: 'center'});
+            expect(getSavedScrollPosition('channel')).toBeUndefined();
+        });
+
+        test('saves the anchor on unmount when scrolled up', () => {
+            const wrapper = shallow<PostList>(<PostList {...props}/>);
+            wrapper.instance().listRef = mockList({atBottom: false, itemId: 'post4', offsetFromItem: 30});
+            wrapper.unmount();
+            expect(getSavedScrollPosition('channel')).toEqual({atBottom: false, anchorPostId: 'post4', offsetFromAnchor: 30});
+        });
+
+        test('saves the bottom and the latest post on unmount when at the bottom', () => {
+            const wrapper = shallow<PostList>(<PostList {...props}/>);
+            wrapper.instance().listRef = mockList({atBottom: true, itemId: 'post2', offsetFromItem: 0});
+            wrapper.unmount();
+            expect(getSavedScrollPosition('channel')).toEqual({atBottom: true, latestPostId: 'post1'});
+        });
+
+        test('does not treat the bottom of a list without the latest posts as the bottom', () => {
+            const wrapper = shallow<PostList>(
+                <PostList
+                    {...props}
+                    atLatestPost={false}
+                />,
+            );
+            wrapper.instance().listRef = mockList({atBottom: true, itemId: 'post2', offsetFromItem: 5});
+            wrapper.unmount();
+            expect(getSavedScrollPosition('channel')).toEqual({atBottom: false, anchorPostId: 'post2', offsetFromAnchor: 5});
+        });
+
+        test('keeps the previous position if the list never settled', () => {
+            saveScrollPosition('channel', {atBottom: false, anchorPostId: 'post4', offsetFromAnchor: 0});
+            const wrapper = shallow<PostList>(<PostList {...props}/>);
+            wrapper.instance().listRef = mockList(null);
+            wrapper.unmount();
+            expect(getSavedScrollPosition('channel')).toEqual({atBottom: false, anchorPostId: 'post4', offsetFromAnchor: 0});
+        });
+
+        test('saves the old channel position and picks up the new one when the channel changes in place', () => {
+            const wrapper = shallow<PostList>(<PostList {...props}/>);
+            wrapper.instance().listRef = mockList({atBottom: false, itemId: 'post5', offsetFromItem: 3});
+            saveScrollPosition('other', {atBottom: true, latestPostId: 'post1'});
+            wrapper.setProps({channelId: 'other'});
+            expect(getSavedScrollPosition('channel')).toEqual({atBottom: false, anchorPostId: 'post5', offsetFromAnchor: 3});
+
+            // and the list now restores the new channel's position, not the old one's
+            expect(wrapper.instance().initScrollToIndex()).toEqual({index: 0, position: 'end'});
+        });
+
+        test('jump to recents clears the saved position and does not save on the remount', () => {
+            saveScrollPosition('channel', {atBottom: false, anchorPostId: 'post4', offsetFromAnchor: 0});
+            const wrapper = shallow<PostList>(
+                <PostList
+                    {...props}
+                    atLatestPost={false}
+                />,
+            );
+            const instance = wrapper.instance();
+            instance.listRef = mockList({atBottom: false, itemId: 'post5', offsetFromItem: 0});
+            instance.scrollToLatestMessages();
+            wrapper.unmount();
+            expect(getSavedScrollPosition('channel')).toBeUndefined();
+        });
+
+        test('jump to new messages does not save on the remount', () => {
+            const wrapper = shallow<PostList>(<PostList {...props}/>);
+            const instance = wrapper.instance();
+            instance.listRef = mockList({atBottom: false, itemId: 'post5', offsetFromItem: 0});
+            instance.scrollToUnreadMessages();
+            wrapper.unmount();
+            expect(getSavedScrollPosition('channel')).toBeUndefined();
+        });
     });
 });
